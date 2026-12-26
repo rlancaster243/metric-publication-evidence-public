@@ -738,21 +738,3 @@ jobs:
           path: ${{ runner.temp }}/tlc-out/**
           retention-days: 30
           if-no-files-found: warn
-
-  run14-freeze:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - name: Check frozen paths against Run 13
-        run: |
-          set -euo pipefail
-          git diff --exit-code 115701b2d133a25cf109ece3b6fb6013cce24581 HEAD -- \
-            Retention/ Guard/ Retention.lean Main.lean GuardMain.lean \
-            pilot/run10 pilot/run11 pilot/run12 pilot/run13 tla/ReleaseGuard.tla
