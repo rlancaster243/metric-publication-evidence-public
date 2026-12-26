@@ -1,0 +1,93 @@
+{
+  "arm": "GTL-S1(S3+)",
+  "split": "Set D (2022)",
+  "n_gate_pass": 132,
+  "concurrency": 16,
+  "valid_json_count": 132,
+  "base_model": "Qwen/Qwen3.5-4B",
+  "base_model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "adapter_hashes": {
+    "adapter_model.safetensors": "73a79aa6820775e5503b58c5d00843c7a5bbef906ba7b84af4c0497424b1b63f",
+    "adapter_config.json": "a081b46d47281762ea114839f9047541532d749331eac5d45c751e534c69c7f7",
+    "README.md": "bad2f0a09b2155ccd2fecc0471e4bcdf19d630291e3f98327fcad485e3299e20"
+  },
+  "download_s": 196.62,
+  "merge_s": 102.02,
+  "setA_parity": {
+    "n": 132,
+    "hf_score": {
+      "n": 132,
+      "correct": 132,
+      "accuracy": 1.0,
+      "false_publish": 0,
+      "false_hold": 0,
+      "wrong_reason": 0,
+      "format_fail": 0,
+      "perfect": true,
+      "sample_errors": []
+    },
+    "vllm_score": {
+      "n": 132,
+      "correct": 132,
+      "accuracy": 1.0,
+      "false_publish": 0,
+      "false_hold": 0,
+      "wrong_reason": 0,
+      "format_fail": 0,
+      "perfect": true,
+      "sample_errors": []
+    },
+    "hf_vllm_exact_matches": 132,
+    "parity_gate_passed": true,
+    "setA_vllm_wall_s": 12.4444,
+    "setA_vllm_c1_latency": {
+      "n": 132,
+      "min_ms": 89.321,
+      "median_ms": 93.829,
+      "mean_ms": 94.163,
+      "p90_ms": 96.073,
+      "p95_ms": 97.657,
+      "max_ms": 220.057,
+      "total_s": 12.43
+    }
+  },
+  "gpu_wall_s": 2.361038473000008,
+  "gpu_usd_per_hour": 2.95,
+  "amortized_gpu_cost_per_case_usd": 1.4657120150147354e-05,
+  "total_batch_gpu_cost_usd": 0.0019347398598194509,
+  "c16_amortized_ms_per_case": 17.887,
+  "c16_consumer_latency": {
+    "n": 132,
+    "min_ms": 139.628,
+    "median_ms": 270.177,
+    "mean_ms": 274.168,
+    "p90_ms": 305.994,
+    "p95_ms": 308.029,
+    "max_ms": 348.705,
+    "total_s": 36.19
+  },
+  "c16_e2e_latency": {
+    "n": 132,
+    "min_ms": 179.672,
+    "median_ms": 313.758,
+    "mean_ms": 318.094,
+    "p90_ms": 347.817,
+    "p95_ms": 360.597,
+    "max_ms": 402.154,
+    "total_s": 41.988
+  },
+  "secondary_diag_c1_wall_s": 11.9846,
+  "secondary_diag_c1_consumer_latency": {
+    "n": 132,
+    "min_ms": 88.222,
+    "median_ms": 90.183,
+    "mean_ms": 90.692,
+    "p90_ms": 92.483,
+    "p95_ms": 96.636,
+    "max_ms": 99.368,
+    "total_s": 11.971
+  },
+  "secondary_diag_c1_vs_c16_exact_matches": 132,
+  "total_worker_s": 672.69
+}

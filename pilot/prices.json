@@ -1,0 +1,1 @@
+{"source": "public docs, unsigned until VE confirms", "deepseek-flash": {"cache_miss_input_per_m": 0.30, "cache_hit_input_per_m": 0.006, "output_per_m": 1.20}, "gemini-decision-1": {"input_per_m": 0.10, "output_per_m": null}}

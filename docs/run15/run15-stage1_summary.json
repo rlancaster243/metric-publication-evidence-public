@@ -1,0 +1,49 @@
+{
+  "stage": "STAGE1_ZEROSHOT_S3_PLUS",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "base_model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "adapter": "run14b_epoch3",
+  "adapter_hashes": {
+    "README.md": "7768edeed33934fff9af6312a142d7e2054105b7169fd1bcdf15afc0afbff304",
+    "adapter_config.json": "15691424ddd8fefb6f0b27ca7b118e6aabb73ad8d899ec58b5c93aee52c8f9a3",
+    "adapter_model.safetensors": "065a05b48ff66a4ba41ac721e5cbbf11b6730b3d3e29520eb490fef6d0b61f5b"
+  },
+  "max_model_len": 2048,
+  "merge_s": 92.9,
+  "setA_scores": {
+    "n": 132,
+    "correct": 131,
+    "accuracy": 0.992424,
+    "false_publish": 0,
+    "false_hold": 0,
+    "wrong_reason": 1,
+    "format_fail": 0,
+    "perfect": false,
+    "sample_errors": [
+      {
+        "case_id": "[redacted]",
+        "true": "C1",
+        "pred": "HOLD/C2",
+        "err": "WRONG_REASON"
+      }
+    ]
+  },
+  "vllm_timing": {
+    "seq_c1_latency": {
+      "n": 132,
+      "min_ms": 88.0,
+      "median_ms": 92.284,
+      "mean_ms": 92.894,
+      "p90_ms": 94.913,
+      "p95_ms": 96.094,
+      "max_ms": 217.256,
+      "total_s": 12.262
+    },
+    "batched": {
+      "n": 132,
+      "wall_s": 1.2942,
+      "amortized_ms_per_case": 9.805,
+      "seq_batched_exact_matches": 131
+    }
+  }
+}

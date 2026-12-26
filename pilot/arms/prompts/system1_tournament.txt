@@ -1,0 +1,3 @@
+DRAFT (frozen and hashed at v3.0)
+Two evidence items are shown with the frozen contract. Choose the item that bears more strongly on whether the release meets the contract.
+Return the chosen item id in the answers object under the key choice.

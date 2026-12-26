@@ -1,0 +1,12 @@
+{
+  "GTL-B(S0)": {
+    "passes": 1,
+    "warmup_calls": 0,
+    "prior_calls_same_prompts": 0
+  },
+  "GTL-B(S3+)": {
+    "passes": 1,
+    "warmup_calls": 0,
+    "prior_calls_same_prompts": 0
+  }
+}

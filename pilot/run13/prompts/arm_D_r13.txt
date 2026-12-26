@@ -1,0 +1,4 @@
+DRAFT (frozen and hashed at run13-v1)
+Arm D: Arm B with a second reasoning session on a contradiction. This arm is flagged and self-graded.
+The harness supplies explicit [PASS] or [FAIL] receipts for coverage, receipt, and identity.
+When the initial answer contradicts the pre-run check receipts, a second reasoning session receives the same receipts and your answer, and its answer is final.

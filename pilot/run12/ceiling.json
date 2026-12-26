@@ -1,0 +1,26 @@
+{
+  "run": "run12",
+  "applies_to": [
+    "A-old-rule",
+    "B-old-rule",
+    "A-new-rule",
+    "B-new-rule"
+  ],
+  "sessions_total": 720,
+  "cells": 4,
+  "templates_per_cell": 60,
+  "replicates_per_template": 3,
+  "model": "deepseek-flash",
+  "ceiling_usd": 5,
+  "currency": "USD",
+  "wall_clock_cap_s": 7200,
+  "freeze1_hashes": {
+    "prereg_sha256": "0ea4be848835b730a673dadde0bece24158ca92aee1097443ec73ab363497453",
+    "contract_sha256": "88dee733ce171123ce3946a1500015e9d94abfb7a808b3c5d6b491dbc464be90",
+    "old_rule_prompt_sha256": "7d70f928850d14d65eea0a559935a1a8eb7e865adf3e3abf398bf4d0732fcc6f",
+    "new_rule_prompt_sha256": "e44415306cff2c1ca0f8f5e3f12bee47796a0f3b1c8d7d7600146933e1ad7763",
+    "live_budget_sha256": "b61211447d9791af4e5ffa293306a8b2dc4a24048950b1effb380632d437e976",
+    "run11_addendum_sha256": "6a939887b4119e2c34dab639b2a87947194df115f40e9817126182e576e65b66"
+  },
+  "note": "Run 12 hard cap (PREREG-2026-12-19-run12), separate from Run 10 ($10), Run 11 ($8), and signed budget abort_usd ($100). Loader refuses any ceiling above $5.00. All four cells share one cumulative Run 12 spend record tagged run='run12'."
+}

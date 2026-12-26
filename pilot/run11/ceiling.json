@@ -1,0 +1,11 @@
+{
+  "applies_to": [
+    "A-rule-only",
+    "B-rule-only",
+    "A-budget-only",
+    "B-budget-only"
+  ],
+  "ceiling_usd": 8.00,
+  "currency": "USD",
+  "note": "Run 11 hard cap (PREREG-2026-12-18-run11), separate from the run 10 $10 stop and the signed budget abort_usd 100. All four new cells share this ceiling across invocations. Operator: on the first cell pass --run10-init-spend-record so the cumulative run 11 record file is created, and pass the same --run10-spend-record PATH on every cell. Later cells refuse if that file is missing or is not a run 11 record."
+}

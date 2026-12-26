@@ -1,0 +1,3 @@
+DRAFT (frozen and hashed at v3.0)
+Paraphrase 2: rank each evidence item by its bearing on the release decision. Give each item a number from 0 to 100, where higher means more bearing.
+Return the numbers in the answers object, keyed by item id.

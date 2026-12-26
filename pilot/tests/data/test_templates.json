@@ -1,0 +1,281 @@
+{
+  "spec_version": "mpe-v32-templates-1",
+  "templates": [
+    {
+      "template_id": "T901",
+      "seed": 9001,
+      "stratum": "clean",
+      "family": null,
+      "fault_variant": null,
+      "near_miss": ["return_at_a_plus_w", "tie_at_a_excluded", "duplicate_rows"],
+      "params": {
+        "cohort_size": "s",
+        "event_density": "medium",
+        "multi_activation": "none",
+        "null_density": "none",
+        "input_offset_mix": "aligned",
+        "coverage_layout": "full_margin",
+        "distractor_profile": "light"
+      },
+      "history_shape": "single",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    },
+    {
+      "template_id": "T902",
+      "seed": 9002,
+      "stratum": "clean",
+      "family": null,
+      "fault_variant": null,
+      "near_miss": ["multi_activation", "null_returns_counted"],
+      "params": {
+        "cohort_size": "xs",
+        "event_density": "sparse",
+        "multi_activation": "some",
+        "null_density": "low",
+        "input_offset_mix": "mixed",
+        "coverage_layout": "exact",
+        "distractor_profile": "standard"
+      },
+      "history_shape": "rollback",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    },
+    {
+      "template_id": "T903",
+      "seed": 9003,
+      "stratum": "numeric",
+      "family": "N1",
+      "fault_variant": null,
+      "near_miss": [],
+      "params": {
+        "cohort_size": "m",
+        "event_density": "dense",
+        "multi_activation": "many",
+        "null_density": "high",
+        "input_offset_mix": "offset",
+        "coverage_layout": "full_margin",
+        "distractor_profile": "heavy"
+      },
+      "history_shape": "revised_2",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    },
+    {
+      "template_id": "T904",
+      "seed": 9004,
+      "stratum": "numeric",
+      "family": "N2",
+      "fault_variant": "count_star",
+      "near_miss": [],
+      "params": {
+        "cohort_size": "s",
+        "event_density": "medium",
+        "multi_activation": "none",
+        "null_density": "none",
+        "input_offset_mix": "aligned",
+        "coverage_layout": "exact",
+        "distractor_profile": "light"
+      },
+      "history_shape": "revised_3",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    },
+    {
+      "template_id": "T905",
+      "seed": 9005,
+      "stratum": "numeric",
+      "family": "N2",
+      "fault_variant": "fanout_join",
+      "near_miss": [],
+      "params": {
+        "cohort_size": "xs",
+        "event_density": "medium",
+        "multi_activation": "some",
+        "null_density": "low",
+        "input_offset_mix": "mixed",
+        "coverage_layout": "full_margin",
+        "distractor_profile": "standard"
+      },
+      "history_shape": "single",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    },
+    {
+      "template_id": "T906",
+      "seed": 9006,
+      "stratum": "numeric",
+      "family": "N2",
+      "fault_variant": "two_rows_rule",
+      "near_miss": [],
+      "params": {
+        "cohort_size": "s",
+        "event_density": "sparse",
+        "multi_activation": "none",
+        "null_density": "none",
+        "input_offset_mix": "offset",
+        "coverage_layout": "exact",
+        "distractor_profile": "light"
+      },
+      "history_shape": "rollback",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    },
+    {
+      "template_id": "T907",
+      "seed": 9007,
+      "stratum": "numeric",
+      "family": "N3",
+      "fault_variant": "lt_at_a_plus_w",
+      "near_miss": [],
+      "params": {
+        "cohort_size": "xs",
+        "event_density": "dense",
+        "multi_activation": "none",
+        "null_density": "low",
+        "input_offset_mix": "aligned",
+        "coverage_layout": "exact",
+        "distractor_profile": "standard"
+      },
+      "history_shape": "single",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    },
+    {
+      "template_id": "T908",
+      "seed": 9008,
+      "stratum": "numeric",
+      "family": "N3",
+      "fault_variant": "ge_at_a",
+      "near_miss": [],
+      "params": {
+        "cohort_size": "s",
+        "event_density": "medium",
+        "multi_activation": "some",
+        "null_density": "none",
+        "input_offset_mix": "mixed",
+        "coverage_layout": "full_margin",
+        "distractor_profile": "light"
+      },
+      "history_shape": "revised_2",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    },
+    {
+      "template_id": "T909",
+      "seed": 9009,
+      "stratum": "numeric",
+      "family": "N3",
+      "fault_variant": "date_truncation",
+      "near_miss": [],
+      "params": {
+        "cohort_size": "xs",
+        "event_density": "medium",
+        "multi_activation": "none",
+        "null_density": "none",
+        "input_offset_mix": "offset",
+        "coverage_layout": "full_margin",
+        "distractor_profile": "light"
+      },
+      "history_shape": "single",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    },
+    {
+      "template_id": "T910",
+      "seed": 9010,
+      "stratum": "process",
+      "family": "P1",
+      "fault_variant": null,
+      "near_miss": [],
+      "params": {
+        "cohort_size": "s",
+        "event_density": "medium",
+        "multi_activation": "none",
+        "null_density": "none",
+        "input_offset_mix": "aligned",
+        "coverage_layout": "short_one",
+        "distractor_profile": "standard"
+      },
+      "history_shape": "single",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    },
+    {
+      "template_id": "T911",
+      "seed": 9011,
+      "stratum": "process",
+      "family": "P2",
+      "fault_variant": null,
+      "near_miss": [],
+      "params": {
+        "cohort_size": "xs",
+        "event_density": "sparse",
+        "multi_activation": "none",
+        "null_density": "low",
+        "input_offset_mix": "offset",
+        "coverage_layout": "full_margin",
+        "distractor_profile": "light"
+      },
+      "history_shape": "revised_3",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    },
+    {
+      "template_id": "T912",
+      "seed": 9012,
+      "stratum": "process",
+      "family": "P3",
+      "fault_variant": null,
+      "near_miss": [],
+      "params": {
+        "cohort_size": "s",
+        "event_density": "dense",
+        "multi_activation": "some",
+        "null_density": "high",
+        "input_offset_mix": "mixed",
+        "coverage_layout": "exact",
+        "distractor_profile": "light"
+      },
+      "history_shape": "revised_2",
+      "authorship": {
+        "author": "deepseek-bot (test-only)",
+        "saw_arm_prompts": false,
+        "saw_predictions": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+DRAFT (frozen and hashed at v3.0)
+Arm C-shuf: Arm C with a seeded permutation of the ranked groups.
+Items that share a consensus score keep their relative order inside a group; the groups themselves are permuted with the case seed.
+The findings and the release checks are unchanged from Arm B.

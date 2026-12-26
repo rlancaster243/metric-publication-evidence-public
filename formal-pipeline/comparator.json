@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Spec.Challenge",
+  "solution_module": "Spec.Solution",
+  "theorem_names": [
+    "Pipeline.checkS1_iff",
+    "Pipeline.checkS2_iff",
+    "Pipeline.checkS3_iff",
+    "Pipeline.checkS4_iff",
+    "Pipeline.checkT1_iff",
+    "Pipeline.checkT2_iff",
+    "Pipeline.checkT3_iff",
+    "Pipeline.checkT4_iff"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

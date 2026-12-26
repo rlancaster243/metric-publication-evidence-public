@@ -1,0 +1,3 @@
+DRAFT (frozen and hashed at v3.0)
+Paraphrase 4: weigh each evidence item against the frozen contract. Give a score from 0 to 100 for how much the item should influence the release decision.
+Return all scores in the answers object, one per item id.

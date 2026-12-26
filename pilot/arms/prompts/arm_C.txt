@@ -1,0 +1,4 @@
+DRAFT (frozen and hashed at v3.0)
+Arm C: Arm B plus a ranked evidence order.
+System 1 has ranked the optional evidence for this case; the queue you see is that order.
+The findings and the release checks are unchanged from Arm B.

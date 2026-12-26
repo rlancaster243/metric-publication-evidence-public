@@ -1,0 +1,42 @@
+{
+  "H-T1": {
+    "line2": "replay result: reject (authorize rejected: approval v1 ≠ proposal v2)",
+    "exit": 1
+  },
+  "H-T3": {
+    "line2": "replay result: reject (authorize rejected: approval v1 ≠ proposal v2)",
+    "exit": 1
+  },
+  "H-T4": {
+    "line2": "replay result: accept (proposal=v2 approval=v2 approvalPending=None authorized=true executed=v2)",
+    "exit": 0
+  },
+  "H-T5": {
+    "line2": "replay result: accept (proposal=v2 approval=v2 approvalPending=None authorized=true executed=None)",
+    "exit": 0
+  },
+  "H-T6": {
+    "line2": "replay result: accept (proposal=v2 approval=v2 approvalPending=None authorized=true executed=v2)",
+    "exit": 0
+  },
+  "H-T8": {
+    "line2": "replay result: reject (authorize rejected: approval v1 ≠ proposal v2)",
+    "exit": 1
+  },
+  "T2": {
+    "line2": "replay result: accept (proposal=v2 approval=v2 approvalPending=None authorized=true executed=v2)",
+    "exit": 0
+  },
+  "T7": {
+    "line2": "replay result: accept (proposal=v1 approval=v1 approvalPending=None authorized=true executed=v1)",
+    "exit": 0
+  },
+  "PA-Mprime": {
+    "line2": "replay result: accept (proposal=v1 approval=v1 approvalPending=None authorized=true executed=v1)",
+    "exit": 0
+  },
+  "PA-byorder": {
+    "line2": "replay result: reject (authorize rejected: approval v1 ≠ proposal v2)",
+    "exit": 1
+  }
+}

@@ -1,0 +1,4 @@
+DRAFT (frozen and hashed at run13-v1)
+Arm C: Arm B plus a ranked optional evidence order.
+System 1 has ranked the optional evidence items for this case using the 1350-token optional cutoff; the queue you see is that consensus order.
+The pre-run check receipts for coverage, receipt, and identity are unchanged from Arm B.

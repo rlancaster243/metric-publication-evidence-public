@@ -1,0 +1,6 @@
+DRAFT (frozen and hashed at run13-v1)
+Arm I: Arm B+ plus release-history guard replay and a ranked optional evidence order.
+The harness supplies explicit [PASS] or [FAIL] receipts for coverage, receipt, identity, the compiled retention differential, and the release guard replay.
+A [FAIL] differential receipt, or a release line other than OK, forces HOLD.
+System 1 has ranked the optional evidence items using the 1350-token optional cutoff; the queue you see is that order.
+This arm has no second reasoning session.

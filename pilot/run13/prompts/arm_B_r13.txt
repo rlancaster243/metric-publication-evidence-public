@@ -1,0 +1,5 @@
+DRAFT (frozen and hashed at run13-v1)
+Arm B: release-bound checks run before you start.
+The harness supplies explicit [PASS] or [FAIL] receipts for the coverage, receipt, and identity checks.
+Optional evidence is shown in a fixed severity order: metric history, query log, schema doc, ticket, dashboard note, then id ascending.
+Verify the numeric result against the contract and inspect optional evidence when it can change your answer.

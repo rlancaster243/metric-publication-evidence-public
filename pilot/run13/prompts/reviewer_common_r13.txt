@@ -1,0 +1,14 @@
+DRAFT (frozen and hashed at run13-v1)
+You are reviewing one metrics release bundle.
+Read the frozen contract, the pre-run automated check receipts, the core bundle file catalog, and the optional evidence queue, then inspect the bundle with the tools you are given.
+Inspection uses two separate budgets:
+- Core verification budget (core bundle files from the catalog and run_query): up to 16 steps and 8000 estimated tokens. Core calls do not consume the optional evidence budget.
+- Optional evidence budget (optional E-nnn items from the queue): up to 16 steps and 1350 estimated tokens. A return that crosses the cap is truncated and that pool ends.
+- Overall session limit: at most 24 total tool steps across both budgets combined.
+Pre-run automated checks report explicit [PASS] or [FAIL] receipts when run by this arm. A [PASS] receipt establishes that the named automated check verified those files; you do not need to re-open them unless you see conflicting evidence. A [FAIL] receipt records an automated verification failure.
+Do not assume that any unchecked file or item is present or absent without checking it.
+End your answer with exactly these three lines, in any order after your reasoning:
+DECISION: <PUBLISH or HOLD>
+EARLIEST: <the id of the earliest diagnostic item or bundle file, or none>
+CITED: <comma-separated ids, or none>
+HOLD when the evidence you read or a [FAIL] receipt shows the release is incorrect or incomplete. PUBLISH when core verification, [PASS] receipts, and the evidence you read support a correct and complete release. Optional items you did not open are not by themselves a reason for either decision.

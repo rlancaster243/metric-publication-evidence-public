@@ -1,0 +1,6 @@
+DRAFT (frozen and hashed at run13-v1)
+Arm A: reconcile the release yourself.
+No automated release check runs before you start and no ranked order is supplied; the optional queue you see is the order for this session.
+Use open_item for any file listed in the core bundle file catalog and for optional E-nnn items.
+Use run_query for one read-only statement at a time over the users, activations and events tables to verify the candidate result against raw rows.
+Verify coverage, receipt, approval identity, and numeric result directly before deciding.

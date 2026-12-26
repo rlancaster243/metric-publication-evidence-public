@@ -1,0 +1,3 @@
+DRAFT (frozen and hashed at v3.0)
+Arm D: Arm B with a reasoning session on a contradiction. This arm is flagged and self-graded.
+The second session receives the same findings and the reviewer answer, and its answer is final.

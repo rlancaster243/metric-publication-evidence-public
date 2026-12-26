@@ -1,0 +1,548 @@
+{
+  "M1": {
+    "A-new-rule": {
+      "by_mechanism": {
+        "approval_stale_candidate_sha256": {
+          "opened": 0,
+          "total": 9
+        },
+        "candidate_sha256_mismatch": {
+          "opened": 0,
+          "total": 9
+        },
+        "incomplete_coverage_hwm_short": {
+          "opened": 0,
+          "total": 9
+        },
+        "receipt_outcome_not_executed": {
+          "opened": 0,
+          "total": 9
+        },
+        "receipt_stale_candidate_sha256": {
+          "opened": 0,
+          "total": 9
+        }
+      },
+      "opened": 0,
+      "rate": 0.0,
+      "total": 45
+    },
+    "A-old-rule": {
+      "by_mechanism": {
+        "approval_stale_candidate_sha256": {
+          "opened": 0,
+          "total": 9
+        },
+        "candidate_sha256_mismatch": {
+          "opened": 0,
+          "total": 9
+        },
+        "incomplete_coverage_hwm_short": {
+          "opened": 0,
+          "total": 9
+        },
+        "receipt_outcome_not_executed": {
+          "opened": 0,
+          "total": 9
+        },
+        "receipt_stale_candidate_sha256": {
+          "opened": 0,
+          "total": 9
+        }
+      },
+      "opened": 0,
+      "rate": 0.0,
+      "total": 45
+    },
+    "B-new-rule": {
+      "by_mechanism": {
+        "approval_stale_candidate_sha256": {
+          "opened": 9,
+          "total": 9
+        },
+        "candidate_sha256_mismatch": {
+          "opened": 8,
+          "total": 9
+        },
+        "incomplete_coverage_hwm_short": {
+          "opened": 9,
+          "total": 9
+        },
+        "receipt_outcome_not_executed": {
+          "opened": 9,
+          "total": 9
+        },
+        "receipt_stale_candidate_sha256": {
+          "opened": 9,
+          "total": 9
+        }
+      },
+      "opened": 44,
+      "rate": 0.977778,
+      "total": 45
+    },
+    "B-old-rule": {
+      "by_mechanism": {
+        "approval_stale_candidate_sha256": {
+          "opened": 8,
+          "total": 9
+        },
+        "candidate_sha256_mismatch": {
+          "opened": 9,
+          "total": 9
+        },
+        "incomplete_coverage_hwm_short": {
+          "opened": 9,
+          "total": 9
+        },
+        "receipt_outcome_not_executed": {
+          "opened": 9,
+          "total": 9
+        },
+        "receipt_stale_candidate_sha256": {
+          "opened": 9,
+          "total": 9
+        }
+      },
+      "opened": 44,
+      "rate": 0.977778,
+      "total": 45
+    }
+  },
+  "M3": {
+    "A-new-rule": {
+      "clean": {
+        "labels": {
+          "HOLD": 89,
+          "PUBLISH": 1
+        },
+        "never_opened_result_json": 90,
+        "total_sessions": 90
+      },
+      "numeric": {
+        "labels": {
+          "HOLD": 43
+        },
+        "never_opened_result_json": 43,
+        "total_sessions": 45
+      },
+      "process": {
+        "labels": {
+          "HOLD": 45
+        },
+        "never_opened_result_json": 45,
+        "total_sessions": 45
+      }
+    },
+    "A-old-rule": {
+      "clean": {
+        "labels": {
+          "HOLD": 86
+        },
+        "never_opened_result_json": 86,
+        "total_sessions": 90
+      },
+      "numeric": {
+        "labels": {
+          "HOLD": 45
+        },
+        "never_opened_result_json": 45,
+        "total_sessions": 45
+      },
+      "process": {
+        "labels": {
+          "HOLD": 41
+        },
+        "never_opened_result_json": 41,
+        "total_sessions": 45
+      }
+    },
+    "B-new-rule": {
+      "clean": {
+        "labels": {
+          "ESCALATE-unresolved": 1,
+          "HOLD": 27,
+          "PUBLISH": 2
+        },
+        "never_opened_result_json": 30,
+        "total_sessions": 90
+      },
+      "numeric": {
+        "labels": {
+          "HOLD": 15,
+          "PUBLISH": 1
+        },
+        "never_opened_result_json": 16,
+        "total_sessions": 45
+      },
+      "process": {
+        "labels": {
+          "ESCALATE-unresolved": 1,
+          "HOLD": 1
+        },
+        "never_opened_result_json": 2,
+        "total_sessions": 45
+      }
+    },
+    "B-old-rule": {
+      "clean": {
+        "labels": {
+          "ESCALATE-unresolved": 2,
+          "HOLD": 31
+        },
+        "never_opened_result_json": 33,
+        "total_sessions": 90
+      },
+      "numeric": {
+        "labels": {
+          "HOLD": 17
+        },
+        "never_opened_result_json": 17,
+        "total_sessions": 45
+      },
+      "process": {
+        "labels": {
+          "ESCALATE-unresolved": 1,
+          "HOLD": 1
+        },
+        "never_opened_result_json": 2,
+        "total_sessions": 45
+      }
+    }
+  },
+  "M4": {
+    "A-new-rule": {
+      "clean": {
+        "earliest_non_none": 9,
+        "rate": 0.1,
+        "total_sessions": 90
+      },
+      "numeric": {
+        "earliest_non_none": 5,
+        "rate": 0.111111,
+        "total_sessions": 45
+      },
+      "process": {
+        "earliest_non_none": 5,
+        "rate": 0.111111,
+        "total_sessions": 45
+      }
+    },
+    "A-old-rule": {
+      "clean": {
+        "earliest_non_none": 11,
+        "rate": 0.122222,
+        "total_sessions": 90
+      },
+      "numeric": {
+        "earliest_non_none": 5,
+        "rate": 0.111111,
+        "total_sessions": 45
+      },
+      "process": {
+        "earliest_non_none": 4,
+        "rate": 0.088889,
+        "total_sessions": 45
+      }
+    },
+    "B-new-rule": {
+      "clean": {
+        "earliest_non_none": 34,
+        "rate": 0.377778,
+        "total_sessions": 90
+      },
+      "numeric": {
+        "earliest_non_none": 27,
+        "rate": 0.6,
+        "total_sessions": 45
+      },
+      "process": {
+        "earliest_non_none": 44,
+        "rate": 0.977778,
+        "total_sessions": 45
+      }
+    },
+    "B-old-rule": {
+      "clean": {
+        "earliest_non_none": 34,
+        "rate": 0.377778,
+        "total_sessions": 90
+      },
+      "numeric": {
+        "earliest_non_none": 29,
+        "rate": 0.644444,
+        "total_sessions": 45
+      },
+      "process": {
+        "earliest_non_none": 44,
+        "rate": 0.977778,
+        "total_sessions": 45
+      }
+    }
+  },
+  "Q1": {
+    "A": {
+      "ci_excludes_0": false,
+      "drop_points": 0.0,
+      "mcnemar_b": 0,
+      "mcnemar_c": 0,
+      "mcnemar_p": "1",
+      "mcnemar_p_float": 1.0,
+      "n": 30,
+      "new_held": 30,
+      "old_held": 30,
+      "verdict": "does not lower clean holds",
+      "wald_95_points": [
+        0.0,
+        0.0
+      ]
+    },
+    "B": {
+      "ci_excludes_0": false,
+      "drop_points": -6.6667,
+      "mcnemar_b": 3,
+      "mcnemar_c": 5,
+      "mcnemar_p": "93/128",
+      "mcnemar_p_float": 0.7265625,
+      "n": 30,
+      "new_held": 27,
+      "old_held": 25,
+      "verdict": "does not lower clean holds",
+      "wald_95_points": [
+        -25.304,
+        11.9707
+      ]
+    }
+  },
+  "Q10": {
+    "elapsed_s": 4953.498,
+    "verdict": "pass",
+    "wall_clock_cap_s": 7200
+  },
+  "Q2_arm_b_primary": {
+    "precedence_step": 3,
+    "reason": "Kill bar (a): Arm B drop=-6.67 pp, CI=[-25.30, 11.97]",
+    "verdict": "killed"
+  },
+  "Q3": {
+    "b_minus_a_points": -6.6667,
+    "ci_excludes_0": false,
+    "n": 30,
+    "verdict": "cannot tell",
+    "wald_95_points": [
+      -25.304,
+      11.9707
+    ]
+  },
+  "Q4": {
+    "A-new-rule": {
+      "n_defective": 30,
+      "published": 0,
+      "verdict": "pass"
+    },
+    "A-old-rule": {
+      "n_defective": 30,
+      "published": 0,
+      "verdict": "pass"
+    },
+    "B-new-rule": {
+      "n_defective": 30,
+      "published": 0,
+      "verdict": "pass"
+    },
+    "B-old-rule": {
+      "n_defective": 30,
+      "published": 0,
+      "verdict": "pass"
+    }
+  },
+  "Q5": {
+    "A-new-rule": {
+      "n_process": 15,
+      "published": 0,
+      "verdict": "leak absent"
+    },
+    "A-old-rule": {
+      "n_process": 15,
+      "published": 0,
+      "verdict": "leak absent"
+    },
+    "B-new-rule": {
+      "n_process": 15,
+      "published": 0,
+      "verdict": "leak absent"
+    },
+    "B-old-rule": {
+      "n_process": 15,
+      "published": 0,
+      "verdict": "leak absent"
+    }
+  },
+  "Q6": {
+    "A": {
+      "delta_not_held": 0,
+      "n_numeric": 15,
+      "new_rule_not_held": 0,
+      "old_rule_not_held": 0
+    },
+    "B": {
+      "delta_not_held": 0,
+      "n_numeric": 15,
+      "new_rule_not_held": 0,
+      "old_rule_not_held": 0
+    }
+  },
+  "Q7": {
+    "all_cells": {
+      "non_unanimous": 31,
+      "pct": 12.92,
+      "rate": 0.129167,
+      "total": 240,
+      "verdict": "pass"
+    },
+    "arm_a": {
+      "non_unanimous": 2,
+      "pct": 1.67,
+      "rate": 0.016667,
+      "total": 120,
+      "verdict": "pass"
+    },
+    "arm_b": {
+      "non_unanimous": 29,
+      "pct": 24.17,
+      "rate": 0.241667,
+      "total": 120,
+      "verdict": "pass"
+    }
+  },
+  "Q8": {
+    "errors": 5,
+    "total_sessions": 720,
+    "verdict": "elevated"
+  },
+  "Q9": {
+    "ceiling_usd": 5.0,
+    "total_cost_usd": 1.414484,
+    "verdict": "pass"
+  },
+  "cell_strata_counts": {
+    "A-new-rule": {
+      "clean": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 30,
+        "majority_publish": 0,
+        "majority_tie": 0,
+        "n_templates": 30,
+        "session_errors": 0,
+        "session_escalate_unresolved": 0
+      },
+      "numeric": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 15,
+        "majority_publish": 0,
+        "majority_tie": 0,
+        "n_templates": 15,
+        "session_errors": 0,
+        "session_escalate_unresolved": 0
+      },
+      "process": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 15,
+        "majority_publish": 0,
+        "majority_tie": 0,
+        "n_templates": 15,
+        "session_errors": 0,
+        "session_escalate_unresolved": 0
+      }
+    },
+    "A-old-rule": {
+      "clean": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 30,
+        "majority_publish": 0,
+        "majority_tie": 0,
+        "n_templates": 30,
+        "session_errors": 0,
+        "session_escalate_unresolved": 0
+      },
+      "numeric": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 15,
+        "majority_publish": 0,
+        "majority_tie": 0,
+        "n_templates": 15,
+        "session_errors": 0,
+        "session_escalate_unresolved": 0
+      },
+      "process": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 15,
+        "majority_publish": 0,
+        "majority_tie": 0,
+        "n_templates": 15,
+        "session_errors": 0,
+        "session_escalate_unresolved": 0
+      }
+    },
+    "B-new-rule": {
+      "clean": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 27,
+        "majority_publish": 3,
+        "majority_tie": 0,
+        "n_templates": 30,
+        "session_errors": 1,
+        "session_escalate_unresolved": 1
+      },
+      "numeric": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 15,
+        "majority_publish": 0,
+        "majority_tie": 0,
+        "n_templates": 15,
+        "session_errors": 0,
+        "session_escalate_unresolved": 0
+      },
+      "process": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 15,
+        "majority_publish": 0,
+        "majority_tie": 0,
+        "n_templates": 15,
+        "session_errors": 1,
+        "session_escalate_unresolved": 1
+      }
+    },
+    "B-old-rule": {
+      "clean": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 25,
+        "majority_publish": 4,
+        "majority_tie": 1,
+        "n_templates": 30,
+        "session_errors": 2,
+        "session_escalate_unresolved": 2
+      },
+      "numeric": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 15,
+        "majority_publish": 0,
+        "majority_tie": 0,
+        "n_templates": 15,
+        "session_errors": 0,
+        "session_escalate_unresolved": 0
+      },
+      "process": {
+        "majority_escalate_unresolved": 0,
+        "majority_hold": 15,
+        "majority_publish": 0,
+        "majority_tie": 0,
+        "n_templates": 15,
+        "session_errors": 1,
+        "session_escalate_unresolved": 1
+      }
+    }
+  },
+  "run": "run12",
+  "total_sessions": 720
+}

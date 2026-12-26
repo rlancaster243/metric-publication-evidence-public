@@ -1,0 +1,3 @@
+DRAFT (frozen and hashed at v3.0)
+Paraphrase 1: for each evidence item, give a score from 0 to 100 for how strongly the item bears on whether the release meets the frozen contract.
+Return one score per item id in the answers object.

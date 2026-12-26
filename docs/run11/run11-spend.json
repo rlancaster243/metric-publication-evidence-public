@@ -1,0 +1,42 @@
+{
+  "ceiling_micro": 8000000,
+  "ceiling_usd": 8.0,
+  "cells": [
+    {
+      "cell": "A-rule-only",
+      "incomplete": false,
+      "out_dir": "/workspace/mpe-run11-live/A-rule-only",
+      "spent_micro": 902375,
+      "spent_usd": 0.902375,
+      "stop_reason": null
+    },
+    {
+      "cell": "B-rule-only",
+      "incomplete": false,
+      "out_dir": "/workspace/mpe-run11-live/B-rule-only",
+      "spent_micro": 1014456,
+      "spent_usd": 1.014456,
+      "stop_reason": null
+    },
+    {
+      "cell": "A-budget-only",
+      "incomplete": false,
+      "out_dir": "/workspace/mpe-run11-live/A-budget-only",
+      "spent_micro": 814738,
+      "spent_usd": 0.814738,
+      "stop_reason": null
+    },
+    {
+      "cell": "B-budget-only",
+      "incomplete": false,
+      "out_dir": "/workspace/mpe-run11-live/B-budget-only",
+      "spent_micro": 915062,
+      "spent_usd": 0.915062,
+      "stop_reason": null
+    }
+  ],
+  "run": "run11",
+  "spent_micro": 3646631,
+  "spent_usd": 3.646631,
+  "version": 1
+}

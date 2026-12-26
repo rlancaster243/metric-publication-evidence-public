@@ -1,0 +1,45 @@
+{
+  "total_api_calls": 264,
+  "total_api_spend_usd": 1.268906,
+  "stopped": null,
+  "arms": {
+    "GTL-B(S0)": {
+      "arm": "GTL-B(S0)",
+      "prompt_format": "S0",
+      "n": 132,
+      "concurrency": 16,
+      "wall_s": 7.472605696995743,
+      "batch_wall_ms": 7472.605696995743,
+      "spend_usd": 1.2433877759999998,
+      "total_stage_cost": 1.2433877759999998,
+      "prompt_cache_hit_tokens": 16896,
+      "prompt_cache_miss_tokens": 4137952,
+      "cache_hit_rate": 0.004067
+    },
+    "GTL-B(S3+)": {
+      "arm": "GTL-B(S3+)",
+      "prompt_format": "S3+",
+      "n": 132,
+      "concurrency": 16,
+      "wall_s": 23.561852953978814,
+      "batch_wall_ms": 23561.852953978814,
+      "spend_usd": 0.025518276,
+      "total_stage_cost": 0.025518276,
+      "prompt_cache_hit_tokens": 16896,
+      "prompt_cache_miss_tokens": 78195,
+      "cache_hit_rate": 0.177682
+    }
+  },
+  "cold_pass_ledger": {
+    "GTL-B(S0)": {
+      "passes": 1,
+      "warmup_calls": 0,
+      "prior_calls_same_prompts": 0
+    },
+    "GTL-B(S3+)": {
+      "passes": 1,
+      "warmup_calls": 0,
+      "prior_calls_same_prompts": 0
+    }
+  }
+}

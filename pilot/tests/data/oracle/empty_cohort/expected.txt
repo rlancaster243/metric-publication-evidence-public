@@ -1,0 +1,7 @@
+retained: 
+retained_count: 0
+cohort_count: 0
+null_return_rows: 0
+null_activation_users: 1
+quarantined_rows: 0
+release: OK

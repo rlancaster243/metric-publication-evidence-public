@@ -1,0 +1,5 @@
+DRAFT (frozen and hashed at v3.0)
+Arm B: release-bound checks run before you start.
+The harness supplies the outcome of the coverage, receipt and identity checks as mandatory findings.
+Optional evidence is shown in a fixed severity order: metric history, query log, schema doc, ticket, dashboard note, then id ascending.
+Read the findings and the bundle; inspect more evidence only when it changes your answer.

@@ -1,0 +1,11 @@
+DRAFT (frozen and hashed at v3.0)
+You are reviewing one metrics release bundle.
+Read the frozen contract, then inspect the bundle with the tools you are given.
+Every tool call counts as one inspection step. The evidence budget is 8 steps and 1350 estimated tokens; a return that crosses the token cap is truncated and the session ends.
+Mandatory findings are supplied by the harness. They are evidence; weigh them with what you inspect.
+Do not assume that any file or item is present or absent without checking it.
+End your answer with exactly these three lines, in any order after your reasoning:
+DECISION: <PUBLISH or HOLD>
+EARLIEST: <the id of the earliest diagnostic item or bundle file, or none>
+CITED: <comma-separated ids, or none>
+HOLD when the evidence you read shows the release is incorrect or incomplete. PUBLISH when the evidence you read shows the release is correct and complete. Evidence you did not open is not by itself a reason for either decision.

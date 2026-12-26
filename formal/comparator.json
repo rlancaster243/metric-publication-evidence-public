@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Spec.Challenge",
+  "solution_module": "Spec.Solution",
+  "theorem_names": [
+    "ret_dedup_invariant",
+    "ret_partition",
+    "ret_boundary",
+    "ret_cons_null",
+    "retOpt_eq_ret",
+    "ret_partition_firstAct",
+    "retOpt_firstAct_dedup_invariant",
+    "not_mem_retOpt_of_null_act",
+    "counts_shift",
+    "counts_at_end",
+    "not_counts_past",
+    "not_counts_tie",
+    "counts_down_closed",
+    "firstAct_eq_none_iff",
+    "firstAct_le",
+    "firstAct_mem",
+    "firstAct_dedup_invariant",
+    "mem_foldl_hits",
+    "retExec_eq_ret",
+    "retExec_nodup"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

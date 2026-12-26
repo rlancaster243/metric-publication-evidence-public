@@ -1,0 +1,3 @@
+DRAFT (frozen and hashed at v3.0)
+Paraphrase 5: consider each evidence item in turn and score it from 0 to 100 for relevance to whether the release meets the contract. A low score means the item can be read later; a high score means it should be read first.
+Return the scores in the answers object under the item ids.

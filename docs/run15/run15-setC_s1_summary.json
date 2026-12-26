@@ -1,0 +1,34 @@
+{
+  "arm": "GTL-S1(S3+)",
+  "n_gate_pass": 132,
+  "valid_json_count": 132,
+  "base_model": "Qwen/Qwen3.5-4B",
+  "base_model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "adapter_hashes": {
+    "README.md": {
+      "sha256": "bad2f0a09b2155ccd2fecc0471e4bcdf19d630291e3f98327fcad485e3299e20",
+      "bytes": 5214
+    },
+    "adapter_config.json": {
+      "sha256": "a081b46d47281762ea114839f9047541532d749331eac5d45c751e534c69c7f7",
+      "bytes": 1210
+    },
+    "adapter_model.safetensors": {
+      "sha256": "73a79aa6820775e5503b58c5d00843c7a5bbef906ba7b84af4c0497424b1b63f",
+      "bytes": 84972248
+    }
+  },
+  "vllm_timing": {
+    "seq_c1_latency": {
+      "n": 132,
+      "min_ms": 87.543,
+      "median_ms": 91.57,
+      "mean_ms": 91.211,
+      "p90_ms": 93.737,
+      "p95_ms": 95.309,
+      "max_ms": 98.827,
+      "total_s": 12.04
+    }
+  },
+  "total_consumer_cost_usd": 0.00986602
+}

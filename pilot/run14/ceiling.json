@@ -1,0 +1,11 @@
+{
+  "run": "run14",
+  "N": 204,
+  "templates": 204,
+  "replicates": 3,
+  "replicates_per_template": 3,
+  "currency": "USD",
+  "ceiling_usd": 45.00,
+  "live_requires": "MPE_LIVE=1",
+  "applies_to": ["G0-B","G0-S1","GTL-B","GTL-S1","AL-B","GT-","GL-"]
+}

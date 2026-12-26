@@ -1,0 +1,16 @@
+name = "formal-pipeline"
+version = "0.1.0"
+defaultTargets = ["Spec", "GateWalker"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[lean_lib]]
+name = "Spec"
+globs = ["Spec.+"]
+
+[[lean_lib]]
+name = "GateWalker"
+roots = ["GateWalker"]

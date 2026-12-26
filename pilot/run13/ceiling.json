@@ -1,0 +1,22 @@
+{
+  "run": "run13",
+  "applies_to": [
+    "A",
+    "B",
+    "B+",
+    "C",
+    "C-shuf",
+    "D",
+    "I"
+  ],
+  "design": "Q",
+  "templates": 47,
+  "clean_templates": 29,
+  "numeric_templates": 9,
+  "process_templates": 9,
+  "replicates_per_template": 1,
+  "ceiling_usd": 50.0,
+  "currency": "USD",
+  "wall_clock_cap_s": 14400,
+  "note": "Run 13 hard cap matching Protocol v2 Step 6 ($50.00). Separate from Run 10 ($10), Run 11 ($8), Run 12 ($5), and signed pilot/budget/live-budget.json. Loader refuses any ceiling above $50.00. Live spend requires operator sign-off and MPE_LIVE=1."
+}

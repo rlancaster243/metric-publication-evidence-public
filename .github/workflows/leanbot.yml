@@ -1,0 +1,624 @@
+name: leanbot
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: leanbot-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  comparator:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      LEAN_URL: https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst
+      LEAN_SHA256: 21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6
+    steps:
+      - name: Checkout base
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: Checkout head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          persist-credentials: false
+      - name: Install pinned Lean toolchain
+        id: lean
+        working-directory: head
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 3 \
+            --output lean-4.37.0-rc2-linux.tar.zst.part "${LEAN_URL}"
+          echo "${LEAN_SHA256}  lean-4.37.0-rc2-linux.tar.zst.part" | sha256sum -c -
+          mv lean-4.37.0-rc2-linux.tar.zst.part lean-4.37.0-rc2-linux.tar.zst
+          zstd -dc lean-4.37.0-rc2-linux.tar.zst | tar -xf -
+          rm -f lean-4.37.0-rc2-linux.tar.zst
+          LEAN_ROOT="$(find . -maxdepth 1 -type d -name 'lean-*' | head -n1)"
+          if [ -z "$LEAN_ROOT" ] || [ ! -x "$LEAN_ROOT/bin/lean" ]; then
+            echo "Lean unpack failed: expected lean-*/bin/lean under $PWD" >&2
+            ls -la
+            exit 1
+          fi
+          echo "$(cd "$LEAN_ROOT" && pwd)/bin" >> "$GITHUB_PATH"
+          export PATH="$LEAN_ROOT/bin:$PATH"
+          lean --version
+          lake --version
+      - name: Use base-branch harness files (Lake config, comparator.json, Spec/FSet.lean, Gate*.lean)
+        working-directory: head/formal
+        run: |
+          set -euo pipefail
+          BASE_FORMAL="$GITHUB_WORKSPACE/base/formal"
+          if [ -f "$BASE_FORMAL/Spec/Challenge.lean" ]; then
+            if [ -e lakefile.lean ] && [ ! -e "$BASE_FORMAL/lakefile.lean" ]; then
+              echo "PR adds formal/lakefile.lean; refusing (Lake config must come from base)" >&2
+              exit 1
+            fi
+            for f in lakefile.toml lake-manifest.json lean-toolchain comparator.json Spec/FSet.lean GateCheck.lean GateCheckSolution.lean GateVerifyTheoremSet.lean GateWalker.lean; do
+              if [ ! -f "$BASE_FORMAL/$f" ]; then
+                echo "base is missing trusted harness file $f; refusing to use the PR head copy" >&2
+                exit 1
+              fi
+              if ! cmp -s "$BASE_FORMAL/$f" "$f"; then
+                echo "PR changes trusted harness file $f; checking against the base copy instead"
+              fi
+              rm -rf -- "$f"
+              mkdir -p -- "$(dirname -- "$f")"
+              cp -- "$BASE_FORMAL/$f" "$f"
+            done
+          else
+            echo "no formal/Spec/Challenge.lean on base: bootstrap, harness files come from head"
+          fi
+      - name: Sorry gate (Mesh ruling — source)
+        working-directory: head/formal
+        run: |
+          set -euo pipefail
+          if grep -rwE 'sorry|admit' Spec/Solution*.lean; then
+            echo "Sorry gate failed: Spec/Solution* must contain no sorry or admit" >&2
+            exit 1
+          fi
+          echo "Sorry gate: Spec/Solution* has no sorry or admit"
+          echo "Sorry gate: Spec/Challenge.lean sorry/admit only in theorem bodies — enforced by Lean environment walk (next step)"
+      - name: Sorry gate (Lean environment walk + theorem set)
+        working-directory: head/formal
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee gate-build.log
+          lake env lean GateCheck.lean 2>&1 | tee gate-challenge.log
+          lake env lean GateCheckSolution.lean 2>&1 | tee gate-solution.log
+          lake env lean GateVerifyTheoremSet.lean 2>&1 | tee gate-theorem-set.log
+      - name: Sorry gate negative tests (expected failure)
+        working-directory: head/formal
+        run: |
+          set -euo pipefail
+          cp Spec/Challenge.lean Spec/Challenge.lean.gatebak
+          restore_challenge() {
+            mv Spec/Challenge.lean.gatebak Spec/Challenge.lean
+          }
+          trap restore_challenge EXIT
+          run_negative() {
+            local id="$1"
+            local scratch="$2"
+            local expect_name="$3"
+            cp Spec/Challenge.lean.gatebak Spec/Challenge.lean
+            printf '\nnamespace GateNeg\n%s\nend GateNeg\n' "$scratch" >> Spec/Challenge.lean
+            lake clean
+            set +e
+            lake build 2>&1 | tee "gate-negative-build-${id}.log"
+            build_rc=$?
+            lake env lean GateCheck.lean 2>&1 | tee "gate-negative-${id}.log"
+            gate_rc=$?
+            set -e
+            if [ "$build_rc" -ne 0 ]; then
+              echo "Sorry gate negative test ${id} failed: expected scratch module to build (build_rc=${build_rc})" >&2
+              exit 1
+            fi
+            if [ "$gate_rc" -eq 0 ]; then
+              echo "Sorry gate negative test ${id} failed: expected gate to fail (gate_rc=0)" >&2
+              exit 1
+            fi
+            fail_line="$(grep -m1 'Sorry gate failed:' "gate-negative-${id}.log" || true)"
+            if [ -z "$fail_line" ]; then
+              echo "Sorry gate negative test ${id} failed: log must contain a Sorry gate failed line" >&2
+              exit 1
+            fi
+            actual_name="${fail_line##*Sorry gate failed: }"
+            actual_name="${actual_name%%[[:space:]]*}"
+            if [ -z "$expect_name" ]; then
+              echo "Sorry gate negative test ${id} failed: expected failure name is empty" >&2
+              exit 1
+            fi
+            if [ "$actual_name" != "$expect_name" ]; then
+              echo "Sorry gate negative test ${id} failed: expected Sorry gate failed: ${expect_name}, got: ${actual_name}" >&2
+              exit 1
+            fi
+            echo "Sorry gate negative test ${id} passed (build_rc=${build_rc}, gate_rc=${gate_rc}, line=Sorry gate failed: ${expect_name})"
+          }
+          run_theorem_set_negative() {
+            cp Spec/Solution.lean Spec/Solution.lean.gatebak
+            sed -i 's/^theorem ret_dedup_invariant /theorem ret_dedup_invariant_gatebak /' Spec/Solution.lean
+            printf '\nnamespace Spec.Aux\ntheorem ret_dedup_invariant : True := trivial\nend Spec.Aux\n' >> Spec/Solution.lean
+            lake clean
+            set +e
+            lake build 2>&1 | tee gate-negative-build-f.log
+            build_rc=$?
+            lake env lean GateVerifyTheoremSet.lean 2>&1 | tee gate-negative-f.log
+            gate_rc=$?
+            set -e
+            mv Spec/Solution.lean.gatebak Spec/Solution.lean
+            if [ "$build_rc" -ne 0 ]; then
+              echo "Sorry gate negative test f failed: expected scratch Solution to build (build_rc=${build_rc})" >&2
+              exit 1
+            fi
+            if [ "$gate_rc" -eq 0 ]; then
+              echo "Sorry gate negative test f failed: expected theorem-set gate to fail (gate_rc=0)" >&2
+              exit 1
+            fi
+            fail_line="$(grep -m1 'Sorry gate failed: comparator.json theorem_names entry `ret_dedup_invariant` missing' gate-negative-f.log || true)"
+            if [ -z "$fail_line" ]; then
+              echo "Sorry gate negative test f failed: log must contain missing ret_dedup_invariant entry failure" >&2
+              exit 1
+            fi
+            echo "Sorry gate negative test f passed (root-level alias does not satisfy theorem_names entry)"
+          }
+          run_negative a '@[simp] def gateScratchA : Nat := sorry' 'GateNeg.gateScratchA'
+          run_negative b 'scoped instance gateScratchB : Inhabited Nat := sorry' 'GateNeg.gateScratchB'
+          run_negative c 'opaque gateScratchC : Nat := sorry' 'GateNeg.gateScratchC'
+          run_negative d 'instance : Inhabited Nat := sorry' 'GateNeg.instInhabitedNat_spec'
+          run_negative e $'theorem gateT : True := trivial\nprivate def gateT.evil : Nat := sorry' '_private.Spec.Challenge.0.GateNeg.gateT.evil'
+          run_theorem_set_negative
+          restore_challenge
+          trap - EXIT
+          lake clean
+          lake build 2>&1 | tee gate-post-neg-build.log
+      - name: Prepare comparator workspace
+        id: mode
+        working-directory: head/formal
+        run: |
+          set -euo pipefail
+          BASE_CHALLENGE="$GITHUB_WORKSPACE/base/formal/Spec/Challenge.lean"
+          if [ ! -f "$BASE_CHALLENGE" ]; then
+            echo "mode=bootstrap" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=base-vs-head" >> "$GITHUB_OUTPUT"
+            rm -rf -- Spec/Challenge.lean
+            cp -- "$BASE_CHALLENGE" Spec/Challenge.lean
+          fi
+      - name: lake build
+        working-directory: head/formal
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee build.log
+      - name: Install bubblewrap for lake comparator sandbox
+        working-directory: head/formal
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          command -v bwrap
+          dpkg-query -W bubblewrap | tee "$GITHUB_WORKSPACE/head/formal/bubblewrap-version.txt"
+      - name: Enable bubblewrap user namespaces on ubuntu-24.04
+        run: |
+          set -euo pipefail
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: lake comparator --paranoid
+        id: comparator
+        working-directory: head/formal
+        run: |
+          set -euo pipefail
+          export COMPARATOR_MODE="${{ steps.mode.outputs.mode }}"
+          export COMPARATOR_BWRAP=/usr/bin/bwrap
+          COMPARATOR_CONFIG_SHA="$(sha256sum comparator.json | awk '{print $1}')"
+          APPARMOR_RESTRICT_USERNS="$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)"
+          set +e
+          sudo env "PATH=$PATH" unshare -n -- setpriv --reuid=$(id -u) --regid=$(id -g) --init-groups lake comparator --paranoid --json 2> comparator.stderr | tee comparator-out.json
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [ "$rc" -ne 0 ]; then
+            echo "::group::comparator stderr"
+            cat comparator.stderr
+            echo "::endgroup::"
+          fi
+          cat comparator.stderr comparator-out.json > comparator-verdict.log || true
+          PERMITTED_AXIOMS="$(python3 - <<'PY'
+          import json
+          try:
+              with open("comparator-out.json") as f:
+                  d = json.load(f)
+              axioms = d.get("report", {}).get("config", {}).get("permitted_axioms")
+              if axioms:
+                  print(",".join(axioms))
+              else:
+                  print("configured (not observed)")
+          except Exception:
+              print("configured (not observed)")
+          PY
+          )"
+          PARANOID_KERNELS="$(python3 - <<'PY'
+          import json
+          try:
+              with open("comparator-out.json") as f:
+                  d = json.load(f)
+              kernels = d.get("report", {}).get("kernel_reports")
+              if isinstance(kernels, dict) and kernels:
+                  print(",".join(sorted(kernels.keys())))
+              else:
+                  print("configured (not observed)")
+          except Exception:
+              print("configured (not observed)")
+          PY
+          )"
+          {
+            echo "exit_code=${rc}"
+            echo "mode=${COMPARATOR_MODE}"
+            echo "toolchain=leanprover/lean4:v4.37.0-rc2"
+            echo "challenge_sha=$(sha256sum Spec/Challenge.lean | awk '{print $1}')"
+            echo "solution_sha=$(sha256sum Spec/Solution.lean | awk '{print $1}')"
+            echo "comparator_config_sha=${COMPARATOR_CONFIG_SHA}"
+            echo "permitted_axioms=${PERMITTED_AXIOMS}"
+            echo "paranoid_kernels=${PARANOID_KERNELS}"
+            echo "bubblewrap_package=$(cat "$GITHUB_WORKSPACE/head/formal/bubblewrap-version.txt")"
+            echo "kernel.apparmor_restrict_unprivileged_userns=${APPARMOR_RESTRICT_USERNS}"
+          } > comparator-metadata.txt
+          if [ "$COMPARATOR_MODE" = "bootstrap" ]; then
+            echo "**bootstrap: challenge-not-at-base** (Challenge and Solution both from head; not a base-vs-head compare)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$rc"
+      - name: Print comparator stderr on failure
+        if: failure() && steps.comparator.conclusion == 'failure'
+        working-directory: head/formal
+        run: |
+          set -euo pipefail
+          if [ -s comparator.stderr ]; then
+            echo "::group::comparator stderr (failure step)"
+            cat comparator.stderr
+            echo "::endgroup::"
+          fi
+      - name: Upload comparator verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: leanbot-comparator-${{ github.event.pull_request.number }}
+          path: |
+            head/formal/comparator-out.json
+            head/formal/comparator-verdict.log
+            head/formal/comparator-metadata.txt
+            head/formal/comparator.stderr
+            head/formal/build.log
+            head/formal/bubblewrap-version.txt
+          retention-days: 30
+          if-no-files-found: warn
+
+  comparator-pipeline:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      MPE_LIVE: "0"
+      LEAN_URL: https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst
+      LEAN_SHA256: 21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6
+    steps:
+      - name: Checkout base
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: Checkout head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          persist-credentials: false
+      - name: Install pinned Lean toolchain
+        id: lean
+        working-directory: head
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 3 \
+            --output lean-4.37.0-rc2-linux.tar.zst.part "${LEAN_URL}"
+          echo "${LEAN_SHA256}  lean-4.37.0-rc2-linux.tar.zst.part" | sha256sum -c -
+          mv lean-4.37.0-rc2-linux.tar.zst.part lean-4.37.0-rc2-linux.tar.zst
+          zstd -dc lean-4.37.0-rc2-linux.tar.zst | tar -xf -
+          rm -f lean-4.37.0-rc2-linux.tar.zst
+          LEAN_ROOT="$(find . -maxdepth 1 -type d -name 'lean-*' | head -n1)"
+          if [ -z "$LEAN_ROOT" ] || [ ! -x "$LEAN_ROOT/bin/lean" ]; then
+            echo "Lean unpack failed: expected lean-*/bin/lean under $PWD" >&2
+            ls -la
+            exit 1
+          fi
+          echo "$(cd "$LEAN_ROOT" && pwd)/bin" >> "$GITHUB_PATH"
+          export PATH="$LEAN_ROOT/bin:$PATH"
+          lean --version
+          lake --version
+      - name: Use base-branch harness files (Lake config, comparator.json, Gate*.lean)
+        working-directory: head/formal-pipeline
+        run: |
+          set -euo pipefail
+          BASE_FORMAL="$GITHUB_WORKSPACE/base/formal-pipeline"
+          if [ ! -e "$BASE_FORMAL" ] && [ ! -L "$BASE_FORMAL" ]; then
+            echo "Bootstrap: the base has no formal-pipeline directory. Use the head harness."
+            exit 0
+          fi
+          if [ ! -f "$BASE_FORMAL/Spec/Challenge.lean" ]; then
+            echo "Incomplete base: formal-pipeline/Spec/Challenge.lean is missing. Bootstrap is prohibited." >&2
+            exit 1
+          fi
+          harness=(lakefile.toml lake-manifest.json lean-toolchain comparator.json
+                   GateCheck.lean GateCheckSolution.lean GateVerifyTheoremSet.lean GateWalker.lean)
+          if [ -e "$BASE_FORMAL/lakefile.lean" ] || [ -L "$BASE_FORMAL/lakefile.lean" ]; then
+            harness+=(lakefile.lean)
+          elif [ -e lakefile.lean ] || [ -L lakefile.lean ]; then
+            echo "PR adds trusted harness file lakefile.lean. Use a separate review process." >&2
+            exit 1
+          fi
+          for f in "${harness[@]}"; do
+            if [ ! -f "$BASE_FORMAL/$f" ] || [ -L "$BASE_FORMAL/$f" ]; then
+              echo "Invalid or missing trusted harness file on base: $f" >&2
+              exit 1
+            fi
+            if [ ! -f "$f" ] || [ -L "$f" ] || ! cmp -s "$BASE_FORMAL/$f" "$f" ||
+               [ "$(stat -c %a "$BASE_FORMAL/$f")" != "$(stat -c %a "$f")" ]; then
+              echo "PR changes trusted harness file $f. Use a separate review process." >&2
+              exit 1
+            fi
+          done
+          for f in "${harness[@]}"; do
+            cp --remove-destination -- "$BASE_FORMAL/$f" "$f"
+          done
+      - name: Check head specifications against Pipeline source
+        working-directory: head/formal-pipeline
+        run: |
+          set -euo pipefail
+          BASE_FORMAL="$GITHUB_WORKSPACE/base/formal-pipeline"
+          specs=(Spec/Solution.lean)
+          if [ ! -e "$BASE_FORMAL" ] && [ ! -L "$BASE_FORMAL" ]; then
+            specs+=(Spec/Challenge.lean)
+          fi
+          for spec in "${specs[@]}"; do
+            if ! cmp -s ../Pipeline/Invariants.lean "$spec"; then
+              echo "Head $spec must match head Pipeline/Invariants.lean byte for byte." >&2
+              exit 1
+            fi
+          done
+      - name: Sorry gate (Mesh ruling — source)
+        working-directory: head/formal-pipeline
+        run: |
+          set -euo pipefail
+          if grep -rwE 'sorry|admit' Spec/Solution*.lean; then
+            echo "Sorry gate failed: Spec/Solution* must contain no sorry or admit" >&2
+            exit 1
+          fi
+          echo "Sorry gate: Spec/Solution* has no sorry or admit"
+          echo "Sorry gate: Spec/Challenge.lean sorry/admit only in theorem bodies — enforced by Lean environment walk (next step)"
+      - name: Sorry gate (Lean environment walk + theorem set)
+        working-directory: head/formal-pipeline
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee gate-build.log
+          lake env lean GateCheck.lean 2>&1 | tee gate-challenge.log
+          lake env lean GateCheckSolution.lean 2>&1 | tee gate-solution.log
+          lake env lean GateVerifyTheoremSet.lean 2>&1 | tee gate-theorem-set.log
+      - name: Sorry gate negative tests (expected failure)
+        working-directory: head/formal-pipeline
+        run: |
+          set -euo pipefail
+          cp Spec/Challenge.lean Spec/Challenge.lean.gatebak
+          restore_challenge() {
+            mv Spec/Challenge.lean.gatebak Spec/Challenge.lean
+            if [ -f Spec/Solution.lean.gatebak ]; then
+              mv Spec/Solution.lean.gatebak Spec/Solution.lean
+            fi
+          }
+          trap restore_challenge EXIT
+          run_negative() {
+            local id="$1"
+            local scratch="$2"
+            local expect_name="$3"
+            cp Spec/Challenge.lean.gatebak Spec/Challenge.lean
+            printf '\nnamespace GateNeg\n%s\nend GateNeg\n' "$scratch" >> Spec/Challenge.lean
+            lake clean
+            set +e
+            lake build 2>&1 | tee "gate-negative-build-${id}.log"
+            build_rc=$?
+            lake env lean GateCheck.lean 2>&1 | tee "gate-negative-${id}.log"
+            gate_rc=$?
+            set -e
+            if [ "$build_rc" -ne 0 ]; then
+              echo "Sorry gate negative test ${id} failed: expected scratch module to build (build_rc=${build_rc})" >&2
+              exit 1
+            fi
+            if [ "$gate_rc" -eq 0 ]; then
+              echo "Sorry gate negative test ${id} failed: expected gate to fail (gate_rc=0)" >&2
+              exit 1
+            fi
+            fail_line="$(grep -m1 'Sorry gate failed:' "gate-negative-${id}.log" || true)"
+            if [ -z "$fail_line" ]; then
+              echo "Sorry gate negative test ${id} failed: log must contain a Sorry gate failed line" >&2
+              exit 1
+            fi
+            actual_name="${fail_line##*Sorry gate failed: }"
+            actual_name="${actual_name%%[[:space:]]*}"
+            if [ -z "$expect_name" ]; then
+              echo "Sorry gate negative test ${id} failed: expected failure name is empty" >&2
+              exit 1
+            fi
+            if [ "$actual_name" != "$expect_name" ]; then
+              echo "Sorry gate negative test ${id} failed: expected Sorry gate failed: ${expect_name}, got: ${actual_name}" >&2
+              exit 1
+            fi
+            echo "Sorry gate negative test ${id} passed (build_rc=${build_rc}, gate_rc=${gate_rc}, line=Sorry gate failed: ${expect_name})"
+          }
+          run_theorem_set_negative() {
+            cp Spec/Solution.lean Spec/Solution.lean.gatebak
+            grep -qx "namespace Pipeline" Spec/Solution.lean
+            grep -q "^theorem checkS1_iff " Spec/Solution.lean
+            sed -i 's/^theorem checkS1_iff /theorem checkS1_iff_gatebak /' Spec/Solution.lean
+            printf '\nnamespace Spec.Aux\ntheorem checkS1_iff : True := trivial\nend Spec.Aux\n' >> Spec/Solution.lean
+            lake clean
+            set +e
+            lake build 2>&1 | tee gate-negative-build-f.log
+            build_rc=$?
+            lake env lean GateVerifyTheoremSet.lean 2>&1 | tee gate-negative-f.log
+            gate_rc=$?
+            set -e
+            mv Spec/Solution.lean.gatebak Spec/Solution.lean
+            if [ "$build_rc" -ne 0 ]; then
+              echo "Sorry gate negative test f failed: expected scratch Solution to build (build_rc=${build_rc})" >&2
+              exit 1
+            fi
+            if [ "$gate_rc" -eq 0 ]; then
+              echo "Sorry gate negative test f failed: expected theorem-set gate to fail (gate_rc=0)" >&2
+              exit 1
+            fi
+            fail_line="$(grep -Fm1 'Sorry gate failed: comparator.json theorem_names entry `Pipeline.checkS1_iff` missing' gate-negative-f.log || true)"
+            if [ -z "$fail_line" ]; then
+              echo "Sorry gate negative test f failed: log must contain missing Pipeline.checkS1_iff entry failure" >&2
+              exit 1
+            fi
+            echo "Sorry gate negative test f passed (alias in Spec.Aux does not satisfy theorem_names entry)"
+          }
+          run_negative a '@[simp] def gateScratchA : Nat := sorry' 'GateNeg.gateScratchA'
+          run_negative b 'scoped instance gateScratchB : Inhabited Nat := sorry' 'GateNeg.gateScratchB'
+          run_negative c 'opaque gateScratchC : Nat := sorry' 'GateNeg.gateScratchC'
+          run_negative d 'instance : Inhabited Nat := sorry' 'GateNeg.instInhabitedNat_spec'
+          run_negative e $'theorem gateT : True := trivial\nprivate def gateT.evil : Nat := sorry' '_private.Spec.Challenge.0.GateNeg.gateT.evil'
+          cp Spec/Challenge.lean.gatebak Spec/Challenge.lean
+          run_theorem_set_negative
+          restore_challenge
+          trap - EXIT
+          lake clean
+          lake build 2>&1 | tee gate-post-neg-build.log
+      - name: Prepare comparator workspace
+        id: mode
+        working-directory: head/formal-pipeline
+        run: |
+          set -euo pipefail
+          BASE_FORMAL="$GITHUB_WORKSPACE/base/formal-pipeline"
+          BASE_CHALLENGE="$BASE_FORMAL/Spec/Challenge.lean"
+          if [ ! -e "$BASE_FORMAL" ] && [ ! -L "$BASE_FORMAL" ]; then
+            echo "mode=bootstrap" >> "$GITHUB_OUTPUT"
+          elif [ ! -f "$BASE_CHALLENGE" ]; then
+            echo "Incomplete base: formal-pipeline/Spec/Challenge.lean is missing. Bootstrap is prohibited." >&2
+            exit 1
+          else
+            echo "mode=base-vs-head" >> "$GITHUB_OUTPUT"
+            rm -rf -- Spec/Challenge.lean
+            cp -- "$BASE_CHALLENGE" Spec/Challenge.lean
+          fi
+      - name: lake build
+        working-directory: head/formal-pipeline
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee build.log
+      - name: Install bubblewrap for lake comparator sandbox
+        working-directory: head/formal-pipeline
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          command -v bwrap
+          dpkg-query -W bubblewrap | tee "$GITHUB_WORKSPACE/head/formal-pipeline/bubblewrap-version.txt"
+      - name: Enable bubblewrap user namespaces on ubuntu-24.04
+        run: |
+          set -euo pipefail
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: lake comparator --paranoid
+        id: comparator
+        working-directory: head/formal-pipeline
+        run: |
+          set -euo pipefail
+          export COMPARATOR_MODE="${{ steps.mode.outputs.mode }}"
+          export COMPARATOR_BWRAP=/usr/bin/bwrap
+          COMPARATOR_CONFIG_SHA="$(sha256sum comparator.json | awk '{print $1}')"
+          APPARMOR_RESTRICT_USERNS="$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)"
+          set +e
+          sudo env "PATH=$PATH" unshare -n -- setpriv --reuid=$(id -u) --regid=$(id -g) --init-groups lake comparator --paranoid --json 2> comparator.stderr | tee comparator-out.json
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [ "$rc" -ne 0 ]; then
+            echo "::group::comparator stderr"
+            cat comparator.stderr
+            echo "::endgroup::"
+          fi
+          cat comparator.stderr comparator-out.json > comparator-verdict.log || true
+          PERMITTED_AXIOMS="$(python3 - <<'PY'
+          import json
+          try:
+              with open("comparator-out.json") as f:
+                  d = json.load(f)
+              axioms = d.get("report", {}).get("config", {}).get("permitted_axioms")
+              if axioms:
+                  print(",".join(axioms))
+              else:
+                  print("configured (not observed)")
+          except Exception:
+              print("configured (not observed)")
+          PY
+          )"
+          PARANOID_KERNELS="$(python3 - <<'PY'
+          import json
+          try:
+              with open("comparator-out.json") as f:
+                  d = json.load(f)
+              kernels = d.get("report", {}).get("kernel_reports")
+              if isinstance(kernels, dict) and kernels:
+                  print(",".join(sorted(kernels.keys())))
+              else:
+                  print("configured (not observed)")
+          except Exception:
+              print("configured (not observed)")
+          PY
+          )"
+          {
+            echo "exit_code=${rc}"
+            echo "mode=${COMPARATOR_MODE}"
+            echo "toolchain=leanprover/lean4:v4.37.0-rc2"
+            echo "challenge_sha=$(sha256sum Spec/Challenge.lean | awk '{print $1}')"
+            echo "solution_sha=$(sha256sum Spec/Solution.lean | awk '{print $1}')"
+            echo "comparator_config_sha=${COMPARATOR_CONFIG_SHA}"
+            echo "permitted_axioms=${PERMITTED_AXIOMS}"
+            echo "paranoid_kernels=${PARANOID_KERNELS}"
+            echo "bubblewrap_package=$(cat "$GITHUB_WORKSPACE/head/formal-pipeline/bubblewrap-version.txt")"
+            echo "kernel.apparmor_restrict_unprivileged_userns=${APPARMOR_RESTRICT_USERNS}"
+          } > comparator-metadata.txt
+          if [ "$COMPARATOR_MODE" = "bootstrap" ]; then
+            echo "**bootstrap: challenge-not-at-base** (Challenge and Solution both from head; not a base-vs-head compare)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$rc"
+      - name: Print comparator stderr on failure
+        if: failure() && steps.comparator.conclusion == 'failure'
+        working-directory: head/formal-pipeline
+        run: |
+          set -euo pipefail
+          if [ -s comparator.stderr ]; then
+            echo "::group::comparator stderr (failure step)"
+            cat comparator.stderr
+            echo "::endgroup::"
+          fi
+      - name: Upload comparator verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: leanbot-comparator-pipeline-${{ github.event.pull_request.number }}
+          path: |
+            head/formal-pipeline/comparator-out.json
+            head/formal-pipeline/comparator-verdict.log
+            head/formal-pipeline/comparator-metadata.txt
+            head/formal-pipeline/comparator.stderr
+            head/formal-pipeline/build.log
+            head/formal-pipeline/bubblewrap-version.txt
+          retention-days: 30
+          if-no-files-found: warn

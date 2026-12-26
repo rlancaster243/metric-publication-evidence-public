@@ -1,0 +1,131 @@
+{
+  "work_id": "MPE-RUN15-STAGE2-BF16-LORA",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "base_model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "train_dataset_sha256": "0911a7f14771c0bd50e9a4d32c2afb477b5e9518c25dffee8259850e0633ee5d",
+  "val_dataset_sha256": "41e23666d42858b8fe09c32a0770de0052f6582140ff1803e4d73b46a6d188ec",
+  "dev_gate_dataset_sha256": "5b9bd52e6df78267868f09f05d055eb3718b3eb0c8bf714e54597960b9724db4",
+  "fixed_comparator": "Set A dev-only (n=132 gate-PASS), requiring 132/132 (0 FP, 0 WR) HF-vs-vLLM parity",
+  "stop_rules": "Early stop on 24/24 val_2023 + 132/132 Set A; abort Set C if Stage 2 fails 132/132 parity",
+  "runs": [
+    {
+      "run_name": "run1_bf16_lr2e4_ga8",
+      "hyperparams": {
+        "quantization": null,
+        "dtype": "bfloat16",
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "lr": 0.0002,
+        "epochs_planned": 6,
+        "epochs_run": 2,
+        "grad_accum": 8,
+        "seed": 17,
+        "n_train": 84,
+        "w_clean": 1.5,
+        "w_hold": 0.75
+      },
+      "total_s": 307.65,
+      "epochs": [
+        {
+          "epoch": 1,
+          "mean_loss": 0.37316,
+          "train_s": 132.33
+        },
+        {
+          "epoch": 2,
+          "mean_loss": 0.003264,
+          "train_s": 27.38,
+          "val_2023": {
+            "correct": 24,
+            "n": 24,
+            "false_publish": 0,
+            "wrong_reason": 0,
+            "false_hold": 0,
+            "format_fail": 0
+          },
+          "setA_hf": {
+            "n": 132,
+            "correct": 132,
+            "accuracy": 1.0,
+            "false_publish": 0,
+            "false_hold": 0,
+            "wrong_reason": 0,
+            "format_fail": 0,
+            "perfect": true,
+            "sample_errors": []
+          },
+          "checkpoint_dir": "[local checkpoint path redacted]/run1_bf16_lr2e4_ga8/epoch2",
+          "checkpoint_hashes": {
+            "README.md": {
+              "sha256": "bad2f0a09b2155ccd2fecc0471e4bcdf19d630291e3f98327fcad485e3299e20",
+              "bytes": 5214
+            },
+            "adapter_config.json": {
+              "sha256": "a081b46d47281762ea114839f9047541532d749331eac5d45c751e534c69c7f7",
+              "bytes": 1210
+            },
+            "adapter_model.safetensors": {
+              "sha256": "73a79aa6820775e5503b58c5d00843c7a5bbef906ba7b84af4c0497424b1b63f",
+              "bytes": 84972248
+            }
+          }
+        }
+      ],
+      "best_epoch": 2,
+      "best_checkpoint_dir": "[local checkpoint path redacted]/run1_bf16_lr2e4_ga8/epoch2",
+      "best_checkpoint_hashes": {
+        "README.md": {
+          "sha256": "bad2f0a09b2155ccd2fecc0471e4bcdf19d630291e3f98327fcad485e3299e20",
+          "bytes": 5214
+        },
+        "adapter_config.json": {
+          "sha256": "a081b46d47281762ea114839f9047541532d749331eac5d45c751e534c69c7f7",
+          "bytes": 1210
+        },
+        "adapter_model.safetensors": {
+          "sha256": "73a79aa6820775e5503b58c5d00843c7a5bbef906ba7b84af4c0497424b1b63f",
+          "bytes": 84972248
+        }
+      },
+      "best_val_2023": {
+        "n": 24,
+        "correct": 24,
+        "accuracy": 1.0,
+        "false_publish": 0,
+        "false_hold": 0,
+        "wrong_reason": 0,
+        "format_fail": 0,
+        "perfect": true,
+        "sample_errors": []
+      },
+      "best_setA_hf": {
+        "n": 132,
+        "correct": 132,
+        "accuracy": 1.0,
+        "false_publish": 0,
+        "false_hold": 0,
+        "wrong_reason": 0,
+        "format_fail": 0,
+        "perfect": true,
+        "sample_errors": []
+      }
+    }
+  ],
+  "gate_passed": true,
+  "winning_adapter_hashes": {
+    "README.md": {
+      "sha256": "bad2f0a09b2155ccd2fecc0471e4bcdf19d630291e3f98327fcad485e3299e20",
+      "bytes": 5214
+    },
+    "adapter_config.json": {
+      "sha256": "a081b46d47281762ea114839f9047541532d749331eac5d45c751e534c69c7f7",
+      "bytes": 1210
+    },
+    "adapter_model.safetensors": {
+      "sha256": "73a79aa6820775e5503b58c5d00843c7a5bbef906ba7b84af4c0497424b1b63f",
+      "bytes": 84972248
+    }
+  }
+}

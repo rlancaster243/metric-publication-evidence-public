@@ -1,0 +1,13 @@
+{
+  "budget_version": 1,
+  "run_id": "mpe-pilot-live-20261212-01",
+  "abort_usd": 100,
+  "gemini_cap_usd": 20,
+  "deepseek_balance_usd": 20.28,
+  "external_spend_usd": 1.00,
+  "deepseek_external_spend_usd": 1.00,
+  "max_session_cost_usd": 0.30,
+  "price_table_sha256": "b43131fa71143dcf309179a31cef4261e40bca156c7e6c497b3cf200123990d5",
+  "approved_by": "rlancaster243",
+  "approved_card": "t110u (Russell, ClaudeBot chat, 2026-12-12 19:27 CT); t1644s16403 (Russell, Mesh chat, about 2026-12-12 21:20 CT) [REPORTED]/agent-relayed; t112u/t113u (Russell, ClaudeBot chat, 2026-12-12 21:46 CT) owner-recorded in this chat"
+}

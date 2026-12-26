@@ -1,0 +1,6 @@
+{
+  "provision_start_utc": "2026-12-25T20:57:43Z",
+  "teardown_complete_utc": "2026-12-25T21:12:38Z",
+  "vm_wall_seconds": 895,
+  "billed_h100_usd": 0.733403
+}

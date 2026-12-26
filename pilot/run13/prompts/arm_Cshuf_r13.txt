@@ -1,0 +1,3 @@
+DRAFT (frozen and hashed at run13-v1)
+Arm C-shuf: Arm B with a permuted score-group optional evidence order.
+This is an exploratory sensitivity arm. The pre-run check receipts for coverage, receipt, and identity are unchanged from Arm B.

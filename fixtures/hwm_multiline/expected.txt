@@ -1,0 +1,7 @@
+retained: 3,4,5
+retained_count: 3
+cohort_count: 8
+null_return_rows: 1
+null_activation_users: 0
+quarantined_rows: 1
+release: HOLD (quarantine non-empty; incomplete coverage)

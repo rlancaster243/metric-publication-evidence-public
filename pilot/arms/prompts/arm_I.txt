@@ -1,0 +1,7 @@
+DRAFT (frozen and hashed at v3.0)
+Arm I: Arm B+ plus the release-history replay and a ranked evidence order.
+A difference, or a release line other than OK, is a mandatory finding and forces HOLD.
+The harness maps the release history to replay steps, runs the replay, and wraps its output into findings.
+A rejected replay, or an accepted replay with no executed version, is a mandatory finding.
+System 1 has ranked the optional evidence for this case; the queue you see is that order.
+This arm has no second reasoning session.

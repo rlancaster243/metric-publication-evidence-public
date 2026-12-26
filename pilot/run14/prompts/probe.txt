@@ -1,0 +1,1 @@
+Recall the official NYC TLC {fleet} report for {month}. Give the integer credit card percentage (credit_percent) and average daily trip count (trips_per_day), as JSON integers. Do not use a bundle or tools.

@@ -1,0 +1,11 @@
+{
+  "applies_to": [
+    "A-baseline",
+    "B-baseline",
+    "A-fix",
+    "B-fix"
+  ],
+  "ceiling_usd": 10.00,
+  "currency": "USD",
+  "note": "Run 10 stop, separate from the signed budget abort_usd 100. All four cells share this ceiling across invocations. Operator: on the first cell pass --run10-init-spend-record (or MPE_RUN10_INIT_SPEND_RECORD=1) so the cumulative record file is created, and pass the same --run10-spend-record PATH (or MPE_RUN10_SPEND_RECORD) on every cell. Later cells refuse if that file is missing. An operator watch of the same spent_usd field is part of the S4 procedure."
+}

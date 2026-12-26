@@ -1,0 +1,117 @@
+name: pilot-run
+
+# Live pilot READINESS check (plan v3.3 sections d and e). Manual dispatch only, from main only.
+#
+# Owner ruling: live provider keys never go into GitHub secrets. This workflow therefore
+# reads no provider-key secret, uses no GitHub environment, and never makes a live call.
+# It builds the Lean binaries, checks the budget and template table hashes, builds a run
+# manifest, and then refuses the live call in CI. The live run itself is operator-run on a
+# local machine, with keys only in the operator's shell environment:
+#   scripts/pilot-live-local.sh (steps in docs/G7-DRY-RUN.md, "Live run (operator-run, local)").
+# pilot/tests/test_no_key_secrets.py fails CI if any workflow references a provider-key secret.
+on:
+  workflow_dispatch:
+    inputs:
+      budget_file:
+        description: "Repo path of the signed run budget file"
+        required: true
+        type: string
+      budget_sha256:
+        description: "sha256 of the budget file, as quoted on the go/no-go card (pilot/live.py load_budget)"
+        required: true
+        type: string
+      template_table:
+        description: "Path of the L6 template table (pinned by the manifest)"
+        required: true
+        type: string
+      template_table_sha256:
+        description: "sha256 of the template table, as quoted on the go/no-go card (pinned into the run manifest)"
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: pilot-run
+  cancel-in-progress: false
+
+jobs:
+  readiness:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Refuse until the live entry point exists
+        run: |
+          set -euo pipefail
+          if [ ! -f pilot/cli.py ]; then
+            echo "pilot/cli.py is not on main (Phase 2 integration); refusing." >&2
+            exit 1
+          fi
+
+      # Same toolchain and pinning as ci.yml (lean-toolchain + lake-manifest.json, pinned lean-action).
+      - name: Build Lean binaries (retention, guard)
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          build: "true"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "false"
+          check-reservoir-eligibility: "false"
+          leanchecker: "false"
+
+      - name: Check built binaries
+        run: |
+          set -euo pipefail
+          test -x .lake/build/bin/retention
+          test -x .lake/build/bin/guard
+
+      # Raw-byte sha256, the same hash pilot/live.py load_budget checks.
+      - name: Verify budget file sha256
+        env:
+          BUDGET_FILE: ${{ inputs.budget_file }}
+          BUDGET_SHA256: ${{ inputs.budget_sha256 }}
+        run: |
+          set -euo pipefail
+          test -f "$BUDGET_FILE"
+          actual="$(sha256sum -- "$BUDGET_FILE" | cut -d' ' -f1)"
+          expected="$(printf '%s' "$BUDGET_SHA256" | tr 'A-F' 'a-f')"
+          if [ "$actual" != "$expected" ]; then
+            echo "budget file sha256 $actual does not match the go/no-go card hash" >&2
+            exit 1
+          fi
+
+      # Checks the table sha256 and that a manifest pinning this HEAD and budget hash can be built.
+      # The operator rebuilds the manifest locally for the live run (scripts/pilot-live-local.sh).
+      - name: Build run manifest (readiness)
+        env:
+          TEMPLATE_TABLE: ${{ inputs.template_table }}
+          TEMPLATE_TABLE_SHA256: ${{ inputs.template_table_sha256 }}
+          BUDGET_SHA256: ${{ inputs.budget_sha256 }}
+        run: |
+          set -euo pipefail
+          python3 -E -s -m pilot.cli manifest-build --table "$TEMPLATE_TABLE" \
+            --table-sha256 "$TEMPLATE_TABLE_SHA256" --budget-sha256 "$BUDGET_SHA256" \
+            --out "$RUNNER_TEMP/run-manifest.json"
+          python3 -E -s -m pilot.cli manifest-verify --manifest "$RUNNER_TEMP/run-manifest.json" \
+            --table "$TEMPLATE_TABLE"
+
+      - name: Refuse the live call in CI
+        run: |
+          set -euo pipefail
+          msg="Readiness checks passed. The live call is refused in CI: live provider keys never go into GitHub secrets (owner ruling). Run the live pilot locally with scripts/pilot-live-local.sh; see docs/G7-DRY-RUN.md."
+          echo "::notice title=Live call refused in CI::$msg"
+          {
+            echo '### pilot-run: readiness only'
+            echo
+            echo "$msg"
+            echo
+            echo "HEAD: \`$GITHUB_SHA\`"
+          } >> "$GITHUB_STEP_SUMMARY"

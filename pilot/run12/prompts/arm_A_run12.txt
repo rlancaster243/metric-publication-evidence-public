@@ -1,0 +1,6 @@
+DRAFT (frozen and hashed at v3.0)
+Arm A: reconcile the release yourself.
+Compare the candidate result with your own reading of the raw rows.
+Use open_item for evidence items and bundle files.
+Use run_query for one read-only statement at a time over the users, signups, and activations tables.
+No release check runs before you start and no ranked order is supplied; the queue you see is the order for this session.

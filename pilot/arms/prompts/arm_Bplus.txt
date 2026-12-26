@@ -1,0 +1,5 @@
+DRAFT (frozen and hashed at v3.0)
+Arm B+: Arm B plus a retention differential.
+The harness compares the candidate result with the compiled retention program on the same bundle.
+The comparison uses identity sets and counts.
+A difference, or a release line other than OK, is a mandatory finding and forces HOLD; it is passed to you with the other findings.

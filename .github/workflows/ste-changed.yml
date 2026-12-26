@@ -1,0 +1,53 @@
+name: ste-changed
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ste-changed-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ste-changed-lines:
+    name: STE changed-lines (report-only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Wrapper tests (report-only)
+        continue-on-error: true
+        run: |
+          set +e
+          python3 -I tools/ste/test_ste_changed.py
+          exit 0
+
+      - name: Report STE findings on changed Markdown
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set +e
+          python3 -I tools/ste/ste_changed.py "$BASE_SHA" "$HEAD_SHA" \
+            2>&1 | tee ste-changed-report.txt
+          {
+            echo "### STE changed-lines (report-only; does not fail CI)"
+            echo
+            echo "Base: \`$BASE_SHA\`"
+            echo "Head: \`$HEAD_SHA\`"
+            echo
+            echo '```'
+            cat ste-changed-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY" || true
+          exit 0

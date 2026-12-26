@@ -1,0 +1,30 @@
+name = "retention"
+version = "0.1.0"
+defaultTargets = ["Retention", "retention", "Guard", "guard"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[lean_lib]]
+name = "Retention"
+
+[[lean_exe]]
+name = "retention"
+root = "Main"
+
+[[lean_lib]]
+name = "Guard"
+roots = ["Guard.Init"]
+
+[[lean_exe]]
+name = "guard"
+root = "GuardMain"
+
+[[lean_lib]]
+name = "Pipeline"
+
+[[lean_exe]]
+name = "pipeline"
+root = "PipelineMain"

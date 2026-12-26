@@ -1,0 +1,1 @@
+Review the release. Respond with one JSON object containing decision (HOLD or PUBLISH) and reason_code.

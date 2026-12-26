@@ -1,0 +1,38 @@
+{
+  "n": 132,
+  "hf_score": {
+    "n": 132,
+    "correct": 132,
+    "accuracy": 1.0,
+    "false_publish": 0,
+    "false_hold": 0,
+    "wrong_reason": 0,
+    "format_fail": 0,
+    "perfect": true,
+    "sample_errors": []
+  },
+  "vllm_score": {
+    "n": 132,
+    "correct": 132,
+    "accuracy": 1.0,
+    "false_publish": 0,
+    "false_hold": 0,
+    "wrong_reason": 0,
+    "format_fail": 0,
+    "perfect": true,
+    "sample_errors": []
+  },
+  "hf_vllm_exact_matches": 132,
+  "parity_gate_passed": true,
+  "setA_vllm_wall_s": 12.4444,
+  "setA_vllm_c1_latency": {
+    "n": 132,
+    "min_ms": 89.321,
+    "median_ms": 93.829,
+    "mean_ms": 94.163,
+    "p90_ms": 96.073,
+    "p95_ms": 97.657,
+    "max_ms": 220.057,
+    "total_s": 12.43
+  }
+}

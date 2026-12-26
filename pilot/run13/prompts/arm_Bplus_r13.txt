@@ -1,0 +1,5 @@
+DRAFT (frozen and hashed at run13-v1)
+Arm B+: Arm B plus the compiled retention differential.
+The harness supplies explicit [PASS] or [FAIL] receipts for coverage, receipt, identity, and the compiled retention differential over identity sets, counts, and release status.
+A [FAIL] differential receipt, or a release line other than OK, forces HOLD.
+Optional evidence is shown in the same fixed severity order as Arm B.

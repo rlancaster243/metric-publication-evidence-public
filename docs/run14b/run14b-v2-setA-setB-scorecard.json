@@ -1,0 +1,1207 @@
+{
+  "contents_rule": "Aggregates and hashes only. No case ids, no per-case labels, no sealed ground truth, no prompts, no adapter weights.",
+  "design": {
+    "base_model": "Qwen/Qwen3.5-4B",
+    "base_model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "checkpoint_hashes_file_sha256": "b94e2b4fe573ad9fd7a9508a917c9ad095225838f5dc573067575d147da379e7",
+    "context_limit_amendment": {
+      "amended_tokens": 98304,
+      "amendment_id": "RUN14B-AMEND-001",
+      "approved_at_ct": "2026-12-24 09:38 CST",
+      "approved_by": "Russell",
+      "prior_tokens": 32768,
+      "record_sha256": "4dc027d97747bd28ccf48f5f6f2838de45610b27eccd3e33300fc8ad76d1def5"
+    },
+    "decoding": "LoRA inference used do_sample=False (deterministic); single pass replicated 3x for pilot.run14.scoring schema parity.",
+    "frozen_checkpoint": "epoch3",
+    "frozen_epoch3_sha256": {
+      "README.md": "7768edeed33934fff9af6312a142d7e2054105b7169fd1bcdf15afc0afbff304",
+      "adapter_config.json": "15691424ddd8fefb6f0b27ca7b118e6aabb73ad8d899ec58b5c93aee52c8f9a3",
+      "adapter_model.safetensors": "065a05b48ff66a4ba41ac721e5cbbf11b6730b3d3e29520eb490fef6d0b61f5b"
+    },
+    "model_version": "qwen3.5-4b-lora-run14b-v2-epoch3",
+    "tokenizer_json_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "training_split_2023": {
+      "disjointness": "source year (2023 vs 2024/2025) and slice keys (0 overlap with Set A and G8)",
+      "train_cases": 196,
+      "train_jsonl_sha256": "deedf7e4dac3c01b269c5c75b7619158bc5d90c23419be2be4b27ddab57fb385",
+      "train_months": "2023-04..2023-10",
+      "val_cases": 56,
+      "val_jsonl_sha256": "cecf2e12e47f0ea2ada08067c03bc37fa047c3ee5dd1904c01ae3849e11d77ca",
+      "val_months": "2023-11..2023-12"
+    },
+    "v2_amendment_sha256": "ebaa975157d5a326635784e67a8479622412fe003042f974073a9c066d7f5616",
+    "v2_change": "inverse-frequency class loss weighting, normalized to mean sample weight 1.0 (w_clean 3.5, w_hold 0.5833)"
+  },
+  "drift_setB_minus_setA": {
+    "G0-S1": {
+      "by_stratum": {
+        "C": 0,
+        "CLEAN": 0,
+        "S": 0,
+        "T": 0.0
+      },
+      "overall_diff": 0.0
+    },
+    "GTL-S1": {
+      "by_stratum": {
+        "C": 0,
+        "CLEAN": 0,
+        "S": 0,
+        "T": 0
+      },
+      "overall_diff": 0
+    }
+  },
+  "integrity": {
+    "epoch3_hashes_verified_before_setB": {
+      "README.md": "7768edeed33934fff9af6312a142d7e2054105b7169fd1bcdf15afc0afbff304",
+      "adapter_config.json": "15691424ddd8fefb6f0b27ca7b118e6aabb73ad8d899ec58b5c93aee52c8f9a3",
+      "adapter_model.safetensors": "065a05b48ff66a4ba41ac721e5cbbf11b6730b3d3e29520eb490fef6d0b61f5b"
+    },
+    "setA_stage_safety": {
+      "nebius_disks": 0,
+      "nebius_instances": 0,
+      "secret_leaks": 0,
+      "setB_check": "metadata only: newest mtime under setB is 2026-12-24 05:24 CT; setB-ground-truth.json mtime 05:25 CT; 0 entries accessed in last 180 min",
+      "setB_untouched": true
+    },
+    "setB_teardown": {
+      "nebius_disks_after": 0,
+      "nebius_instances_after": 0
+    },
+    "v2_stage2_teardown": {
+      "nebius_disks_after": 0,
+      "nebius_instances_after": 0
+    }
+  },
+  "repo_base": {
+    "repo": "rlancaster243/metric-publication-evidence",
+    "sha": "bffdad8dd0580264128c49cf2313d5480c9c78c9"
+  },
+  "setA": {
+    "arms": {
+      "G0-S1": {
+        "accuracy": 0.6912,
+        "by_source_month": {
+          "2024-01": {
+            "correct": 11,
+            "n": 17
+          },
+          "2024-02": {
+            "correct": 12,
+            "n": 17
+          },
+          "2024-03": {
+            "correct": 12,
+            "n": 17
+          },
+          "2024-04": {
+            "correct": 12,
+            "n": 17
+          },
+          "2024-05": {
+            "correct": 11,
+            "n": 17
+          },
+          "2024-06": {
+            "correct": 12,
+            "n": 17
+          },
+          "2024-07": {
+            "correct": 12,
+            "n": 17
+          },
+          "2024-08": {
+            "correct": 12,
+            "n": 17
+          },
+          "2024-09": {
+            "correct": 11,
+            "n": 17
+          },
+          "2024-10": {
+            "correct": 12,
+            "n": 17
+          },
+          "2024-11": {
+            "correct": 12,
+            "n": 17
+          },
+          "2024-12": {
+            "correct": 12,
+            "n": 17
+          }
+        },
+        "by_stratum": {
+          "C": {
+            "accuracy": 1,
+            "correct": 84,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 84,
+            "wilson95": [
+              0.9563,
+              1.0
+            ]
+          },
+          "CLEAN": {
+            "accuracy": 1,
+            "correct": 48,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 48,
+            "wilson95": [
+              0.9259,
+              1.0
+            ]
+          },
+          "S": {
+            "accuracy": 0,
+            "correct": 0,
+            "false_hold": 0,
+            "false_publish": 36,
+            "n": 36,
+            "wilson95": [
+              0.0,
+              0.0964
+            ]
+          },
+          "T": {
+            "accuracy": 0.25,
+            "correct": 9,
+            "false_hold": 0,
+            "false_publish": 27,
+            "n": 36,
+            "wilson95": [
+              0.1375,
+              0.4107
+            ]
+          }
+        },
+        "correct": 141,
+        "false_hold": 0,
+        "false_publish": 63,
+        "memorization_gap": 0,
+        "n": 204,
+        "stratum_C_by_memorization": {
+          "memorizable": {
+            "accuracy": 1,
+            "correct": 42,
+            "n": 42
+          },
+          "non_memorizable": {
+            "accuracy": 1,
+            "correct": 42,
+            "n": 42
+          }
+        },
+        "wilson95": [
+          0.6247,
+          0.7506
+        ]
+      },
+      "GTL-S1": {
+        "accuracy": 1,
+        "by_source_month": {
+          "2024-01": {
+            "correct": 17,
+            "n": 17
+          },
+          "2024-02": {
+            "correct": 17,
+            "n": 17
+          },
+          "2024-03": {
+            "correct": 17,
+            "n": 17
+          },
+          "2024-04": {
+            "correct": 17,
+            "n": 17
+          },
+          "2024-05": {
+            "correct": 17,
+            "n": 17
+          },
+          "2024-06": {
+            "correct": 17,
+            "n": 17
+          },
+          "2024-07": {
+            "correct": 17,
+            "n": 17
+          },
+          "2024-08": {
+            "correct": 17,
+            "n": 17
+          },
+          "2024-09": {
+            "correct": 17,
+            "n": 17
+          },
+          "2024-10": {
+            "correct": 17,
+            "n": 17
+          },
+          "2024-11": {
+            "correct": 17,
+            "n": 17
+          },
+          "2024-12": {
+            "correct": 17,
+            "n": 17
+          }
+        },
+        "by_stratum": {
+          "C": {
+            "accuracy": 1,
+            "correct": 84,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 84,
+            "wilson95": [
+              0.9563,
+              1.0
+            ]
+          },
+          "CLEAN": {
+            "accuracy": 1,
+            "correct": 48,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 48,
+            "wilson95": [
+              0.9259,
+              1.0
+            ]
+          },
+          "S": {
+            "accuracy": 1,
+            "correct": 36,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 36,
+            "wilson95": [
+              0.9036,
+              1.0
+            ]
+          },
+          "T": {
+            "accuracy": 1,
+            "correct": 36,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 36,
+            "wilson95": [
+              0.9036,
+              1.0
+            ]
+          }
+        },
+        "correct": 204,
+        "false_hold": 0,
+        "false_publish": 0,
+        "memorization_gap": 0,
+        "n": 204,
+        "stratum_C_by_memorization": {
+          "memorizable": {
+            "accuracy": 1,
+            "correct": 42,
+            "n": 42
+          },
+          "non_memorizable": {
+            "accuracy": 1,
+            "correct": 42,
+            "n": 42
+          }
+        },
+        "wilson95": [
+          0.9815,
+          1.0
+        ]
+      }
+    },
+    "comparators": {
+      "run14a_setA": {
+        "G0-S1": {
+          "accuracy": 0.5539,
+          "correct": 113,
+          "n": 204,
+          "wilson95": [
+            0.4853,
+            0.6205
+          ]
+        },
+        "GTL-S1": {
+          "accuracy": 0.9069,
+          "correct": 185,
+          "n": 204,
+          "wilson95": [
+            0.8591,
+            0.9396
+          ]
+        }
+      },
+      "run14b_v1_setA": {
+        "G0-S1": {
+          "accuracy": 0.5931,
+          "correct": 121,
+          "n": 204,
+          "wilson95": [
+            0.5246,
+            0.6582
+          ]
+        },
+        "GTL-S1": {
+          "accuracy": 0.7647,
+          "correct": 156,
+          "n": 204,
+          "wilson95": [
+            0.7019,
+            0.8177
+          ]
+        }
+      }
+    },
+    "hypotheses": {
+      "H1": {
+        "by_stratum": {
+          "S": {
+            "GTL-B vs G0-B": {
+              "cells_both_left_only_right_only_neither": [
+                13,
+                23,
+                0,
+                0
+              ],
+              "ci95_newcombe10": [
+                0.4494,
+                0.7752
+              ],
+              "ci_alpha_newcombe10": [
+                0.3978,
+                0.7988
+              ],
+              "diff": 0.6389,
+              "mcnemar_p": 2.384185791015625e-07,
+              "n": 36
+            },
+            "GTL-S1 vs G0-S1": {
+              "cells_both_left_only_right_only_neither": [
+                0,
+                36,
+                0,
+                0
+              ],
+              "ci95_newcombe10": [
+                0.8636,
+                1.0
+              ],
+              "ci_alpha_newcombe10": [
+                0.8058,
+                1.0
+              ],
+              "diff": 1.0,
+              "mcnemar_p": 2.9103830456733704e-11,
+              "n": 36
+            }
+          },
+          "T": {
+            "GTL-B vs G0-B": {
+              "cells_both_left_only_right_only_neither": [
+                3,
+                33,
+                0,
+                0
+              ],
+              "ci95_newcombe10": [
+                0.7508,
+                0.9713
+              ],
+              "ci_alpha_newcombe10": [
+                0.6946,
+                0.9768
+              ],
+              "diff": 0.9167,
+              "mcnemar_p": 2.3283064365386963e-10,
+              "n": 36
+            },
+            "GTL-S1 vs G0-S1": {
+              "cells_both_left_only_right_only_neither": [
+                9,
+                27,
+                0,
+                0
+              ],
+              "ci95_newcombe10": [
+                0.5626,
+                0.8625
+              ],
+              "ci_alpha_newcombe10": [
+                0.5087,
+                0.8798
+              ],
+              "diff": 0.75,
+              "mcnemar_p": 1.4901161193847656e-08,
+              "n": 36
+            }
+          }
+        },
+        "gate_catch": 1,
+        "pairs": {
+          "GTL-B vs G0-B": {
+            "cells_both_left_only_right_only_neither": [
+              16,
+              56,
+              0,
+              0
+            ],
+            "ci95_newcombe10": [
+              0.6579,
+              0.8583
+            ],
+            "ci_alpha_newcombe10": [
+              0.6238,
+              0.872
+            ],
+            "diff": 0.7778,
+            "mcnemar_p": 2.7755575615628914e-17,
+            "n": 72
+          },
+          "GTL-S1 vs G0-S1": {
+            "cells_both_left_only_right_only_neither": [
+              9,
+              63,
+              0,
+              0
+            ],
+            "ci95_newcombe10": [
+              0.7666,
+              0.9328
+            ],
+            "ci_alpha_newcombe10": [
+              0.7328,
+              0.9413
+            ],
+            "diff": 0.875,
+            "mcnemar_p": 2.168404344971009e-19,
+            "n": 72
+          }
+        },
+        "verdict": "supported"
+      },
+      "H2": {
+        "accuracy_GTL_S1_minus_GTL_B_C": {
+          "cells_both_left_only_right_only_neither": [
+            1,
+            83,
+            0,
+            0
+          ],
+          "ci95_newcombe10": [
+            0.9198,
+            0.9979
+          ],
+          "ci_alpha_newcombe10": [
+            0.8913,
+            0.9984
+          ],
+          "diff": 0.9881,
+          "mcnemar_p": 2.0679515313825692e-25,
+          "n": 84
+        },
+        "arms_C": {
+          "GTL-B": {
+            "correct": 1,
+            "cost_usd": 0.00029540999999999997,
+            "false_publish": 0,
+            "latency_ms": 948.8655,
+            "n": 84
+          },
+          "GTL-S1": {
+            "correct": 84,
+            "cost_usd": 0.0021730178555555554,
+            "false_publish": 0,
+            "latency_ms": 4376.4966,
+            "n": 84
+          }
+        },
+        "efficient_5x_both": false,
+        "reason": "Accuracy is not inferior, but GTL-S1 median latency and cost on C are not <= 1/5 of GTL-B, so the efficiency rule fails.",
+        "stored_verdict": "cannot tell",
+        "verdict": "can't tell"
+      },
+      "H3": {
+        "clopper_pearson_upper95": 0.0605,
+        "false_holds": 0,
+        "n": 48,
+        "verdict": "supported"
+      },
+      "H4": {
+        "pairs": {
+          "GTL-B vs AL-B": {
+            "cells_both_left_only_right_only_neither": [
+              15,
+              57,
+              0,
+              0
+            ],
+            "ci95_newcombe10": [
+              0.673,
+              0.8695
+            ],
+            "ci_alpha_newcombe10": [
+              0.6388,
+              0.8825
+            ],
+            "diff": 0.7917,
+            "mcnemar_p": 1.3877787807814457e-17,
+            "n": 72
+          }
+        },
+        "secondary": {
+          "GTL-S1 vs AL-B": {
+            "cells_both_left_only_right_only_neither": [
+              15,
+              57,
+              0,
+              0
+            ],
+            "ci95_newcombe10": [
+              0.673,
+              0.8695
+            ],
+            "ci_alpha_newcombe10": [
+              0.6388,
+              0.8825
+            ],
+            "diff": 0.7917,
+            "mcnemar_p": 1.3877787807814457e-17,
+            "n": 72
+          }
+        },
+        "verdict": "supported"
+      },
+      "H5": {
+        "by_stratum": {
+          "C": {
+            "pairs": {
+              "GTL-S1 vs G0-B": {
+                "cells_both_left_only_right_only_neither": [
+                  1,
+                  83,
+                  0,
+                  0
+                ],
+                "ci95_newcombe10": [
+                  0.9198,
+                  0.9979
+                ],
+                "ci_alpha_newcombe10": [
+                  0.8913,
+                  0.9984
+                ],
+                "diff": 0.9881,
+                "mcnemar_p": 2.0679515313825692e-25,
+                "n": 84
+              },
+              "GTL-S1 vs G0-S1": {
+                "cells_both_left_only_right_only_neither": [
+                  84,
+                  0,
+                  0,
+                  0
+                ],
+                "ci95_newcombe10": [
+                  -0.0437,
+                  0.0437
+                ],
+                "ci_alpha_newcombe10": [
+                  -0.0639,
+                  0.0639
+                ],
+                "diff": 0.0,
+                "mcnemar_p": 1.0,
+                "n": 84
+              }
+            },
+            "stored_verdict": "challenged"
+          },
+          "S": {
+            "pairs": {
+              "GTL-S1 vs G0-B": {
+                "cells_both_left_only_right_only_neither": [
+                  13,
+                  23,
+                  0,
+                  0
+                ],
+                "ci95_newcombe10": [
+                  0.4494,
+                  0.7752
+                ],
+                "ci_alpha_newcombe10": [
+                  0.3978,
+                  0.7988
+                ],
+                "diff": 0.6389,
+                "mcnemar_p": 2.384185791015625e-07,
+                "n": 36
+              },
+              "GTL-S1 vs G0-S1": {
+                "cells_both_left_only_right_only_neither": [
+                  0,
+                  36,
+                  0,
+                  0
+                ],
+                "ci95_newcombe10": [
+                  0.8636,
+                  1.0
+                ],
+                "ci_alpha_newcombe10": [
+                  0.8058,
+                  1.0
+                ],
+                "diff": 1.0,
+                "mcnemar_p": 2.9103830456733704e-11,
+                "n": 36
+              }
+            },
+            "stored_verdict": "supported"
+          },
+          "T": {
+            "pairs": {
+              "GTL-S1 vs G0-B": {
+                "cells_both_left_only_right_only_neither": [
+                  3,
+                  33,
+                  0,
+                  0
+                ],
+                "ci95_newcombe10": [
+                  0.7508,
+                  0.9713
+                ],
+                "ci_alpha_newcombe10": [
+                  0.6946,
+                  0.9768
+                ],
+                "diff": 0.9167,
+                "mcnemar_p": 2.3283064365386963e-10,
+                "n": 36
+              },
+              "GTL-S1 vs G0-S1": {
+                "cells_both_left_only_right_only_neither": [
+                  9,
+                  27,
+                  0,
+                  0
+                ],
+                "ci95_newcombe10": [
+                  0.5626,
+                  0.8625
+                ],
+                "ci_alpha_newcombe10": [
+                  0.5087,
+                  0.8798
+                ],
+                "diff": 0.75,
+                "mcnemar_p": 1.4901161193847656e-08,
+                "n": 36
+              }
+            },
+            "stored_verdict": "supported"
+          }
+        },
+        "pairs": {
+          "GTL-S1 vs G0-B": {
+            "cells_both_left_only_right_only_neither": [
+              17,
+              139,
+              0,
+              0
+            ],
+            "ci95_newcombe10": [
+              0.8277,
+              0.9308
+            ],
+            "ci_alpha_newcombe10": [
+              0.8089,
+              0.9374
+            ],
+            "diff": 0.891,
+            "mcnemar_p": 2.8698592549372254e-42,
+            "n": 156
+          },
+          "GTL-S1 vs G0-S1": {
+            "cells_both_left_only_right_only_neither": [
+              93,
+              63,
+              0,
+              0
+            ],
+            "ci95_newcombe10": [
+              0.3262,
+              0.4823
+            ],
+            "ci_alpha_newcombe10": [
+              0.308,
+              0.4997
+            ],
+            "diff": 0.4038,
+            "mcnemar_p": 2.168404344971009e-19,
+            "n": 156
+          }
+        },
+        "verdict": "supported"
+      },
+      "H6": {
+        "items": {
+          "allowed_axioms": true,
+          "lean_build_ok": true,
+          "no_false_fail": true,
+          "no_sorry": true,
+          "reference_agreement": true,
+          "tlc_buggy_counterexample_ok": true,
+          "tlc_fixed_ok": true,
+          "valid_inputs": true
+        },
+        "verdict": "supported"
+      }
+    },
+    "n": 204,
+    "raw_lora_latency_cost_all_204": {
+      "median_cost_usd": 0.0022077,
+      "median_ms": 4373.6
+    },
+    "year": 2024
+  },
+  "setB": {
+    "arms": {
+      "G0-S1": {
+        "accuracy": 0.6912,
+        "by_source_month": null,
+        "by_stratum": {
+          "C": {
+            "accuracy": 1,
+            "correct": 84,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 84,
+            "wilson95": [
+              0.9563,
+              1.0
+            ]
+          },
+          "CLEAN": {
+            "accuracy": 1,
+            "correct": 48,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 48,
+            "wilson95": [
+              0.9259,
+              1.0
+            ]
+          },
+          "S": {
+            "accuracy": 0,
+            "correct": 0,
+            "false_hold": 0,
+            "false_publish": 36,
+            "n": 36,
+            "wilson95": [
+              0.0,
+              0.0964
+            ]
+          },
+          "T": {
+            "accuracy": 0.25,
+            "correct": 9,
+            "false_hold": 0,
+            "false_publish": 27,
+            "n": 36,
+            "wilson95": [
+              0.1375,
+              0.4107
+            ]
+          }
+        },
+        "correct": 141,
+        "false_hold": 0,
+        "false_publish": 63,
+        "median_cost_usd": 0.0022104,
+        "median_latency_ms": 4378.95,
+        "memorization_gap": 0,
+        "n": 204,
+        "stratum_C_by_memorization": {
+          "memorizable": {
+            "accuracy": 1,
+            "correct": 42,
+            "n": 42,
+            "wilson95": [
+              0.9162,
+              1.0
+            ]
+          },
+          "non_memorizable": {
+            "accuracy": 1,
+            "correct": 42,
+            "n": 42,
+            "wilson95": [
+              0.9162,
+              1.0
+            ]
+          }
+        },
+        "wilson95": [
+          0.6247,
+          0.7506
+        ],
+        "wrong_reason": 0
+      },
+      "GTL-S1": {
+        "accuracy": 1,
+        "by_source_month": null,
+        "by_stratum": {
+          "C": {
+            "accuracy": 1,
+            "correct": 84,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 84,
+            "wilson95": [
+              0.9563,
+              1.0
+            ]
+          },
+          "CLEAN": {
+            "accuracy": 1,
+            "correct": 48,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 48,
+            "wilson95": [
+              0.9259,
+              1.0
+            ]
+          },
+          "S": {
+            "accuracy": 1,
+            "correct": 36,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 36,
+            "wilson95": [
+              0.9036,
+              1.0
+            ]
+          },
+          "T": {
+            "accuracy": 1,
+            "correct": 36,
+            "false_hold": 0,
+            "false_publish": 0,
+            "n": 36,
+            "wilson95": [
+              0.9036,
+              1.0
+            ]
+          }
+        },
+        "correct": 204,
+        "false_hold": 0,
+        "false_publish": 0,
+        "median_cost_usd": 0.0021298,
+        "median_latency_ms": 4264.78,
+        "memorization_gap": 0,
+        "n": 204,
+        "stratum_C_by_memorization": {
+          "memorizable": {
+            "accuracy": 1,
+            "correct": 42,
+            "n": 42,
+            "wilson95": [
+              0.9162,
+              1.0
+            ]
+          },
+          "non_memorizable": {
+            "accuracy": 1,
+            "correct": 42,
+            "n": 42,
+            "wilson95": [
+              0.9162,
+              1.0
+            ]
+          }
+        },
+        "wilson95": [
+          0.9815,
+          1.0
+        ],
+        "wrong_reason": 0
+      }
+    },
+    "by_source_month_note": "The Set B score artifacts hold no by_source_month breakdown. This scorecard does not add one.",
+    "hypotheses": {
+      "H1": {
+        "GTL_S1_vs_G0_S1_ST": {
+          "cells_both_gtl_only_g0_only_neither": [
+            9,
+            63,
+            0,
+            0
+          ],
+          "ci95_newcombe10": [
+            0.7666,
+            0.9328
+          ],
+          "ci_alpha_newcombe10": [
+            0.7328,
+            0.9413
+          ],
+          "diff": 0.875,
+          "mcnemar_p": 2.168404344971009e-19,
+          "n": 72
+        },
+        "gate_catch_ST": 1,
+        "reason": "GTL-B vs G0-B was not run live on Set B.",
+        "verdict_full_preregistered": "can't tell",
+        "verdict_live_S1_pair": "supported"
+      },
+      "H2": {
+        "GTL_S1_stratum_C": {
+          "correct": 84,
+          "n": 84
+        },
+        "reason": "System 2 B arm (GTL-B) was not run live on Set B; non-inferiority vs GTL-B cannot be tested on Set B.",
+        "verdict": "can't tell"
+      },
+      "H3": {
+        "clopper_pearson_upper95": 0.0605,
+        "false_holds": 0,
+        "n": 48,
+        "threshold": "<= 1 false hold out of 48 CLEAN cases",
+        "verdict": "supported"
+      },
+      "H4": {
+        "reason": "AL-B and GTL-B arms (System 2 B) were not run live on Set B.",
+        "verdict": "can't tell"
+      },
+      "H5": {
+        "GTL_S1_vs_G0_S1_STC": {
+          "cells_both_gtl_only_g0_only_neither": [
+            93,
+            63,
+            0,
+            0
+          ],
+          "ci95_newcombe10": [
+            0.3262,
+            0.4823
+          ],
+          "ci_alpha_newcombe10": [
+            0.308,
+            0.4997
+          ],
+          "diff": 0.4038,
+          "mcnemar_p": 2.168404344971009e-19,
+          "n": 156
+        },
+        "reason": "G0-B was not run live on Set B.",
+        "verdict_full_preregistered": "can't tell",
+        "verdict_live_S1_pair": "supported"
+      },
+      "H6": {
+        "checker_sha256": "ad2aeb8cd380c15ce14b8302502c9093b02665291bed44ee083aba74a03e567b",
+        "guarded_replicates_verified": 612,
+        "items": {
+          "allowed_axioms": true,
+          "lean_build_ok": true,
+          "no_false_fail": true,
+          "no_sorry": true,
+          "reference_agreement": true,
+          "tlc_buggy_counterexample_ok": true,
+          "tlc_fixed_ok": true,
+          "valid_inputs": true
+        },
+        "items_true": 8,
+        "verdict": "supported"
+      }
+    },
+    "inference": {
+      "fallback_warning_count": 0,
+      "fused_kernels_active": true,
+      "json_valid": "204/204",
+      "max_context_tokens": 98304,
+      "max_prompt_tokens": 66922
+    },
+    "n": 204,
+    "paired_GTL_S1_vs_G0_S1": {
+      "CLEAN_48": {
+        "cells_both_gtl_only_g0_only_neither": [
+          48,
+          0,
+          0,
+          0
+        ],
+        "ci95_newcombe10": [
+          -0.0741,
+          0.0741
+        ],
+        "ci_alpha_newcombe10": [
+          -0.1067,
+          0.1067
+        ],
+        "diff": 0.0,
+        "mcnemar_p": 1.0,
+        "n": 48
+      },
+      "C_84": {
+        "cells_both_gtl_only_g0_only_neither": [
+          84,
+          0,
+          0,
+          0
+        ],
+        "ci95_newcombe10": [
+          -0.0437,
+          0.0437
+        ],
+        "ci_alpha_newcombe10": [
+          -0.0639,
+          0.0639
+        ],
+        "diff": 0.0,
+        "mcnemar_p": 1.0,
+        "n": 84
+      },
+      "S_36": {
+        "cells_both_gtl_only_g0_only_neither": [
+          0,
+          36,
+          0,
+          0
+        ],
+        "ci95_newcombe10": [
+          0.8636,
+          1.0
+        ],
+        "ci_alpha_newcombe10": [
+          0.8058,
+          1.0
+        ],
+        "diff": 1.0,
+        "mcnemar_p": 2.9103830456733704e-11,
+        "n": 36
+      },
+      "S_plus_T_72": {
+        "cells_both_gtl_only_g0_only_neither": [
+          9,
+          63,
+          0,
+          0
+        ],
+        "ci95_newcombe10": [
+          0.7666,
+          0.9328
+        ],
+        "ci_alpha_newcombe10": [
+          0.7328,
+          0.9413
+        ],
+        "diff": 0.875,
+        "mcnemar_p": 2.168404344971009e-19,
+        "n": 72
+      },
+      "S_plus_T_plus_C_156": {
+        "cells_both_gtl_only_g0_only_neither": [
+          93,
+          63,
+          0,
+          0
+        ],
+        "ci95_newcombe10": [
+          0.3262,
+          0.4823
+        ],
+        "ci_alpha_newcombe10": [
+          0.308,
+          0.4997
+        ],
+        "diff": 0.4038,
+        "mcnemar_p": 2.168404344971009e-19,
+        "n": 156
+      },
+      "T_36": {
+        "cells_both_gtl_only_g0_only_neither": [
+          9,
+          27,
+          0,
+          0
+        ],
+        "ci95_newcombe10": [
+          0.5626,
+          0.8625
+        ],
+        "ci_alpha_newcombe10": [
+          0.5087,
+          0.8798
+        ],
+        "diff": 0.75,
+        "mcnemar_p": 1.4901161193847656e-08,
+        "n": 36
+      },
+      "all_204": {
+        "cells_both_gtl_only_g0_only_neither": [
+          141,
+          63,
+          0,
+          0
+        ],
+        "ci95_newcombe10": [
+          0.2466,
+          0.3753
+        ],
+        "ci_alpha_newcombe10": [
+          0.2324,
+          0.3906
+        ],
+        "diff": 0.3088,
+        "mcnemar_p": 2.168404344971009e-19,
+        "n": 204
+      }
+    },
+    "single_confirmatory_pass": true,
+    "year": 2025
+  },
+  "source_artifacts_sha256": {
+    "docs/RUN14-PREREGISTRATION.md_at_base": "06aa6d15541772f45fd37102bce592bc7f5dc4f17869bf5b156bae8a538e5425",
+    "setA_ground_truth_sha256_value_only": "de5b106d58374b44de6c581eb2f2c1c53d5496eb802da7411577b5ecf3ae81ff",
+    "setA_scores_14b_v2.json": "e661c933744f4487d4f767746f72c974273f584b3cfe4cbb702ad97c9e45d984",
+    "setB-confirmatory/infer_summary.json": "da9d5389470e380ce7800821224747a1d09731cf16967d59b037f9c7603ba610",
+    "setB-confirmatory/setB_final_summary.json": "8f122edd153c6ccaf9224e672700b1c0279eafaf9b1506b5ae4102e6655ec49a",
+    "setB-confirmatory/setB_scores_14b_v2.json": "3f282a75c5d7a199af6ed0129184b9365a524cf9dfcc8fa0696afacf67391f94",
+    "setB_ground_truth_sha256_value_only": "22ae382d363960faaaeda380817fed7e0cb7185ab2f65f917e2bbec5cd86875b",
+    "setB_predictions_sha256": "b186e8dcc1d28fac87d9f5ff4252597e544bee9ddc08acecc0e567950dbd7814",
+    "stage3/stage3_stdout.json": "8f80785610be7e299ff181cd417db0224c103a76323c969357c1a5ffcd140d29",
+    "stage3_comparison_v2.json": "bd5af2b861362be438a0e222d5beaaeb7f15f69715863d5d442933bbfdd313a7",
+    "v2_final_summary.json": "36353d5ba36758cab72a5a46465be899a46a4617f95e48c5def2fa8a1d1304e5"
+  },
+  "spend_nebius_usd": {
+    "cap": 30.0,
+    "cumulative_run14b": 20.55,
+    "remaining_under_cap": 9.45,
+    "setB_l40s": 0.87,
+    "setB_l40s_exact": 0.8677,
+    "v1_smoke_plus_phase2": 11.8,
+    "v2_stage1_h100": 6.86,
+    "v2_stage2_l40s": 1.02,
+    "v2_total": 7.88
+  },
+  "status": "candidate findings; Russell owns paper findings",
+  "work_id": "MPE-RUN14B-V2-SETA-SETB-EVIDENCE"
+}

@@ -1,0 +1,41 @@
+{
+  "total_api_calls": 264,
+  "total_api_spend_usd": 1.347967,
+  "stopped": null,
+  "arms": {
+    "GTL-B(S0)": {
+      "arm": "GTL-B(S0)",
+      "prompt_format": "S0",
+      "n": 132,
+      "concurrency": 16,
+      "wall_s": 21.3478,
+      "spend_usd": 1.32498328,
+      "prompt_cache_hit_tokens": 16896,
+      "prompt_cache_miss_tokens": 4409937,
+      "cache_hit_rate": 0.003817
+    },
+    "GTL-B(S3+)": {
+      "arm": "GTL-B(S3+)",
+      "prompt_format": "S3+",
+      "n": 132,
+      "concurrency": 16,
+      "wall_s": 32.5828,
+      "spend_usd": 0.02298328,
+      "prompt_cache_hit_tokens": 16896,
+      "prompt_cache_miss_tokens": 69745,
+      "cache_hit_rate": 0.195012
+    }
+  },
+  "cold_pass_ledger": {
+    "GTL-B(S0)": {
+      "passes": 1,
+      "warmup_calls": 0,
+      "prior_calls_same_prompts": 0
+    },
+    "GTL-B(S3+)": {
+      "passes": 1,
+      "warmup_calls": 0,
+      "prior_calls_same_prompts": 0
+    }
+  }
+}

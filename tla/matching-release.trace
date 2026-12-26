@@ -1,0 +1,9 @@
+# Matching approval and proposal through revision (positive control).
+submit:v1
+issue:v1
+deliver
+submit:v2
+issue:v2
+deliver
+authorize
+execute
